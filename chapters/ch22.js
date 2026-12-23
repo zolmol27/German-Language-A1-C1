@@ -31,7 +31,7 @@ pages:
 "„Das kommt darauf an“, antwortete er. „Was haben Sie denn damit vor?“",
 "Um sieben war Frau Brandt da. Der Student hatte vergessen einzukaufen. Stattdessen hatte er eine Pizza bestellt. Das Paar konnte sich nicht auf ein Gericht einigen und stritt noch im Treppenhaus.",
 "In Noras Zimmer war es dunkel. Der Koffer war der Tisch. Der Regenschirm hing offen unter der Decke und drehte sich langsam. Darin lag die Taschenlampe, und über die Wände zogen hellblaue Wolken. Es roch nach Zitrone und Basilikum. „Couscous“, sagte Nora. „Dafür braucht man nur heißes Wasser.“",
-"Frau Brandt aß zwei Teller, ohne ein Wort zu sagen. Dann legte sie die Gabel weg. „Wissen Sie, wie lange ich schon nach jemandem suche? Vier Jahre! Alle wollen eine Küche. Kochen will niemand. Können Sie sich vorstellen, hier zu wohnen?“",
+"Frau Brandt aß zwei Teller, ohne ein Wort zu sagen. Dann legte sie die Gabel weg. „Wissen Sie, wie lange ich schon nach jemandem suche? Vier Monate! Alle wollen eine Küche. Kochen will niemand. Können Sie sich vorstellen, hier zu wohnen?“",
 "„An die Kabel muss ich mich erst gewöhnen“, sagte Nora. „Aber ich habe keine Lust, noch länger zu suchen.“",
 "Sie einigten sich auf vierhundert Euro Miete und jeden Freitag ein Abendessen.",
 "Am Samstag klingelte es. Vor der Tür standen Frau Brandt, der alte Mann mit den Zwiebeln und ein Herd. Der Herd war weiß, sauber und fast neu.",
