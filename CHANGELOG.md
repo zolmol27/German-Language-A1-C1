@@ -9,6 +9,7 @@ When you make a new version: add a section here, and change `VERSION` in `shared
 **New**
 - **Day and night switch** (sun and moon) in the header of every page. Without a choice the page follows your device, as before. Printed stories stay white at night too.
 - **B1 is complete.** Chapters 23 to 30: Grandma on a skateboard in 1974, a party in the backyard, a cold with too many helpers, the man at the repair café who built the umbrella, a swimming lesson for grown-ups, a protest for a tree, a quiz night without phones, and a letter from 1975 (the B1 review).
+- **A2 is complete.** Chapters 11 to 20, a year in Frau Brandt's house before Nora moves in: a lost key, a trip to the sea that goes the wrong way, a sofa stuck in the lift, ten kilometres to school in the snow, the biggest loaf in town, a very polite post office, a silent parrot, a note on the oven, the man who loses everything, and a kitchen that moves out (the A2 review). Only A1, chapters 1 to 10, is still planned.
 
 **Fixed**
 - Microphone test: the menu buttons touched the white sheet below them, and the test's own buttons stood too close to the text.

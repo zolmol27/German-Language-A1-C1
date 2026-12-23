@@ -13,12 +13,12 @@ Open `index.html` in this folder, or the website once GitHub Pages is switched o
 | Line | Chapters | Story | Status |
 |---|---|---|---|
 | **A1**, beginner | 1 to 10 | Lili arrives with three words of German | planned |
-| **A2**, elementary | 11 to 20 | Lili and her neighbours in Frau Brandt’s house | planned |
+| **A2**, elementary | 11 to 20 | Lili and her neighbours in Frau Brandt’s house | all 10 ready |
 | **B1**, intermediate | 21 to 30 | Nora moves to Regenfurt, into a flat without a kitchen | all 10 ready |
 | **B2**, upper intermediate | 31 to 40 | Nora's new job in an umbrella factory | all 10 ready |
 | **C1**, advanced | 41 to 50 | Decisions, negotiation, reading between the lines | all 10 ready |
 
-**Where to begin:** with some German already, start at chapter 21. B1 doesn't rely on words from the A chapters. B2 and C1 are about work: interviews, explaining a project or a process, meetings, decisions.
+**Where to begin:** with some German already, start at chapter 21. B1 doesn't rely on words from the A chapters. With only the basics, start at chapter 11. B2 and C1 are about work: interviews, explaining a project or a process, meetings, decisions.
 
 A planned chapter already has its title, story idea, grammar, connectors and verbs, and a button that writes the prompt to build it. The last chapter of each level (10, 20, 30, 40, 50) is a **challenge and review** chapter.
 
