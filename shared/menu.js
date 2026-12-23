@@ -103,7 +103,8 @@ function draw(){
   document.documentElement.lang=L;
   setTimeout(()=>{if(view==='words'&&query)filter()});
   const ready=R.filter(c=>built[c.id]),done=ready.length?Math.round(ready.reduce((n,c)=>n+pct(c),0)/ready.length):0;
-  const last=R.find(c=>c.id===LS.get('last')&&built[c.id])||ready.find(c=>pct(c)<100)||ready[0];
+  const fresh=!ready.some(c=>pct(c));   // nothing done yet: begin where somebody with some German begins, at B1
+  const last=R.find(c=>c.id===LS.get('last')&&built[c.id])||fresh&&ready.find(c=>c.id==='ch21')||ready.find(c=>pct(c)<100)||ready[0];
   $('#app').innerHTML=`
 <header class="hero"><div class="wrap"><div class="top">
   <div><h1 lang="de">Raus mit der Sprache!</h1><p class="sub">${t('German from A1 to C1, to say it and not only to understand it. Fifty short stories, each with its connectors, its verbs and something to say out loud. From B2 on it is about work, projects and interviews.')}</p><p class="idiom">${t('“Out with the language!” is what Germans say when it’s time to spit it out.')}</p></div>

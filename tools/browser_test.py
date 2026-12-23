@@ -380,7 +380,8 @@ async def test_chapter(p, chrome, cid):
         await pg.click('[data-view=words]'); await pg.wait_for_timeout(200)
         n = int(await pg.inner_text('.wc p:first-child b'))
         built = len(glob.glob(os.path.join(ROOT, 'chapters', 'ch[0-9][0-9].js')))
-        r.ok(n >= 36 * built, f'vocabulary view: only {n} words counted')
+        items, again = await pg.locator('.wl li').count(), await pg.locator('.wl li small').count()   # a word from an earlier chapter says so
+        r.ok(items == 40 * built and n == items - again, f'vocabulary view: {n} words counted, but {items} listed, {again} of them again ({built} chapters)')
         await pg.fill('#wq', 'verspatung'); await pg.wait_for_timeout(100)
         shown = await pg.locator('.wl li:not([hidden])').count()
         r.ok(1 <= shown <= 3, f'vocabulary search without the dots shows {shown} words')

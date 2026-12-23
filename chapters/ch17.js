@@ -240,7 +240,7 @@ connect:[
 {x:'Es regnet.',y:'Ich fahre mit dem Bus.',use:'wenn',de:'Wenn es regnet, fahre ich mit dem Bus.',ok:['Ich fahre mit dem Bus, wenn es regnet.'],en:'When it rains, I go by bus.',hu:'Ha esik, busszal megyek.'},
 {x:'Iss etwas!',y:'Du wirst krank.',use:'sonst',de:'Iss etwas, sonst wirst du krank!',en:'Eat something, or else you’ll get ill!',hu:'Egyél valamit, különben beteg leszel!'},
 {x:'Ich merke es.',y:'Du bist traurig.',use:'dass',de:'Ich merke, dass du traurig bist.',en:'I notice that you’re sad.',hu:'Észreveszem, hogy szomorú vagy.'},
-{x:'Du hast Fragen.',y:'Du solltest mich anrufen.',use:'wenn',de:'Wenn du Fragen hast, solltest du mich anrufen.',ok:['Du solltest mich anrufen, wenn du Fragen hast.'],en:'If you have questions, you should call me.',hu:'Ha kérdésed van, hívj fel nyugodtan!'},
+{x:'Du hast Fragen.',y:'Du solltest mich anrufen.',use:'wenn',de:'Wenn du Fragen hast, solltest du mich anrufen.',ok:['Du solltest mich anrufen, wenn du Fragen hast.'],en:'If you have questions, you should call me.',hu:'Ha kérdésed van, fel kellene hívnod.'},
 {x:'Sie ist wütend.',y:'Sie zählt bis zehn.',use:'wenn',de:'Wenn sie wütend ist, zählt sie bis zehn.',ok:['Sie zählt bis zehn, wenn sie wütend ist.'],en:'When she’s angry, she counts to ten.',hu:'Ha dühös, elszámol tízig. (nő)'},
 {x:'Wir müssen leise sein.',y:'Das Baby wacht auf.',use:'sonst',de:'Wir müssen leise sein, sonst wacht das Baby auf.',en:'We have to be quiet, or else the baby will wake up.',hu:'Csendben kell lennünk, különben felébred a baba.'},
 {x:'Ich bin überrascht.',y:'Du hast an mich gedacht.',use:'dass',de:'Ich bin überrascht, dass du an mich gedacht hast.',en:'I’m surprised that you thought of me.',hu:'Meglep, hogy gondoltál rám.'},
