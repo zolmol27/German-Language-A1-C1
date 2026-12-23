@@ -1,6 +1,6 @@
 # Raus mit der Sprache! German A1–C1
 
-Version 1.3 · [What changed in each version](CHANGELOG.md)
+Version 1.3.1 · [What changed in each version](CHANGELOG.md)
 
 A German course for people who want to **speak**, not only understand. It has a roadmap of 50 chapters from A1 to C1 and a daily speaking training. Every explanation and translation is in English and Hungarian. Everything works offline except speaking your answers, which needs the internet. There is no account and no server.
 
@@ -24,7 +24,7 @@ All 50 chapters are written. Each one has a button that writes the prompt to bui
 
 ## How it makes you speak
 
-**1. Speaking training** (`training.html`, the red box on the roadmap). Ten minutes a day:
+**1. Speaking training** (`training.html`, in the menu of the roadmap). Ten minutes a day:
 
 - **Today:** you see a sentence in English or Hungarian and say it in German before the clock runs out. Then you turn the card and judge yourself: not yet, slowly, or fluent. Cards you find hard come back sooner. Sentences from the chapters you have started join in.
 - **Verbs:** 124 verbs and adjectives with their fixed preposition, with drills for the preposition and its case.

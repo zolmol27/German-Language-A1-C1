@@ -19,7 +19,7 @@
    ========================================================================== */
 window.DE = {
   /** Shown on the roadmap and written into every log. Bump it with CHANGELOG.md, then run node tools/stamp.js. */
-  VERSION: '1.3',
+  VERSION: '1.3.1',
 
   $: (sel, root = document) => root.querySelector(sel),
   $$: (sel, root = document) => [...root.querySelectorAll(sel)],

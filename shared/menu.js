@@ -26,8 +26,8 @@ const typo=s=>String(s).replace(/'/g,'’');
 let L=LS.get('lang')==='hu'?'hu':'en';
 const HU={'German from A1 to C1, to say it and not only to understand it. Fifty short stories, each with its connectors, its verbs and something to say out loud. From B2 on it is about work, projects and interviews.':'Német A1-től C1-ig, hogy ne csak értsd, hanem mondd is. Ötven rövid történet, mindegyikben kötőszók, vonzatos igék és valami, amit hangosan kell elmondani. A B2-től a munkáról, projektekről és állásinterjúkról szól.',
 '“Out with the language!” is what Germans say when it’s time to spit it out.':'„Ki a nyelvvel!” Így mondják a németek, amikor ideje kibökni valamit.',
-'Speaking training':'Beszédtréning','Ten minutes a day: see a sentence, say it in German before the clock runs out. Verbs with their prepositions, connectors, interview questions.':'Napi tíz perc: látsz egy mondatot, és kimondod németül, mielőtt lejár az idő. Vonzatos igék, kötőszók, interjúkérdések.',
-'Start training':'Tréning indítása','{n} cards are waiting today':'Ma {n} kártya vár','Connectors':'Kötőszók','Verbs with their preposition':'Igék a vonzatukkal',
+'Speaking training':'Beszédtréning',
+'Connectors':'Kötőszók','Verbs with their preposition':'Igék a vonzatukkal',
 'Translations in':'Fordítás nyelve','Continue with chapter {n}':'Folytatás: {n}. fejezet','Start with chapter {n}':'Kezdés: {n}. fejezet','Start from zero: chapter {n}':'Kezdés a nulláról: {n}. fejezet','I know some German: chapter {n}':'Tudok már valamennyit: {n}. fejezet','Verbs with an extra word':'Igék kiegészítő szóval','Planned: {n} chapters':'Tervben: {n} fejezet',
 'chapters ready':'fejezet kész','done in the ready chapters':'megoldva a kész fejezetekben',
 'Line {l}':'{l}-es vonal','{name}: chapters {a} to {b}':'{name}: {a}–{b}. fejezet','Levels':'Szintek','Challenge':'Kihívás',
@@ -120,15 +120,13 @@ function draw(){
   <div class="stats"><p><b>${ready.length}/${R.length}</b> ${t('chapters ready')}</p><p><b>${done}%</b> ${t('done in the ready chapters')}</p>
   ${starts.length>1?`<div class="starts">${starts.map(c=>`<a class="btn big" href="chapters/${c.id}.html">${t(c.n===1?'Start from zero: chapter {n}':'I know some German: chapter {n}',{n:c.n})}</a>`).join('')}</div>`
     :last?`<a class="btn big" href="chapters/${last.id}.html">${t(pct(last)?'Continue with chapter {n}':'Start with chapter {n}',{n:last.n})}</a>`:''}</div>
-  <a class="drillCard" href="training.html"><span><b>${t('Speaking training')}</b><span>${t('Ten minutes a day: see a sentence, say it in German before the clock runs out. Verbs with their prepositions, connectors, interview questions.')}</span>${waiting()?`<em>${t('{n} cards are waiting today',{n:waiting()})}</em>`:''}</span><span class="btn">${t('Start training')}</span></a></div></header>
-<nav class="wrap views" role="tablist" aria-label="${t('Views')}">${VIEWS.map(([k,n])=>`<button type="button" role="tab" data-view="${k}" aria-selected="${view===k}">${t(n)}</button>`).join('')}</nav>
+  </div></header>
+<nav class="wrap views"><div role="tablist" aria-label="${t('Views')}">${VIEWS.map(([k,n])=>`<button type="button" role="tab" data-view="${k}" aria-selected="${view===k}">${t(n)}</button>`).join('')}</div><a href="training.html">${t('Speaking training')}</a></nav>
 ${view==='grammar'?grammarView():view==='words'?wordsView():view==='speech'?`<main class="wrap mt"><div class="sheet sc" id="speechCheck"></div></main><footer class="wrap how">${about()}</footer>`:`<nav class="wrap jump" aria-label="${t('Levels')}">${LEVELS.map(({id})=>`<a href="#line-${id}" class="pill lv-${id.toLowerCase()}">${id}</a>`).join('')}</nav>
 <main class="wrap map">${LEVELS.map(line).join('')}</main>
 <footer class="wrap how"><h2>${t('How to add a chapter')}</h2><ol>${['Open the chapter on its line and make the prompt.','Start a new Claude chat, paste the prompt and attach this whole folder as a zip.','Put the two files you get back (chNN.js and chNN.html) into the chapters folder. This page finds them by itself.'].map(s=>`<li>${t(s)}</li>`).join('')}</ol>${about()}</footer>`}`;
   if(view==='speech')DE.speechCheck.open($('#speechCheck'),L)}
 
-/** Cards of the speaking training that are due today (saved by shared/training.js). */
-function waiting(){const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);return Object.values((LS.get('train')||{}).cards||{}).filter(c=>c.d<=d).length}
 
 /** One line: a level with its ten stations. While no chapter of it is ready, the plan is folded up. */
 const unfolded=new Set();

@@ -4,6 +4,11 @@ The newest version is first. The version you are using is shown at the bottom of
 
 When you make a new version: add a section here, and change `VERSION` in `shared/core.js` and the version at the top of `README.md`. Then run `node tools/stamp.js`.
 
+## Version 1.3.1 (23 December 2026)
+
+**Changed**
+- The speaking training is now an item in the roadmap's menu, like the others, and no longer a big red box.
+
 ## Version 1.3 (23 December 2026)
 
 **New**

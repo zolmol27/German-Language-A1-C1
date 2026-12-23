@@ -52,12 +52,7 @@ a.btn.big{min-height:52px;font-size:19px;padding-inline:24px}
 .badge{display:inline-block;width:max-content;font-style:normal;font-size:13px;padding:1px 10px;border-radius:12px;background:var(--lc);color:var(--sheet);margin-bottom:3px}
 /* connectors and verbs of a chapter */
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:var(--soft);border-radius:14px;padding:2px 12px;font-size:16px}
-/* the way into the speaking training */
 .idiom{color:var(--ink);font-size:16px;margin-top:8px;opacity:.85}
-.drillCard{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;margin-top:26px;padding:20px 26px;background:var(--red);color:var(--onred);border-radius:3px;text-decoration:none;box-shadow:0 2px 0 var(--shadow)}
-.drillCard>span:first-child{flex:1 1 320px;display:grid;gap:4px}.drillCard b{font-size:24px;line-height:1.2}.drillCard em{font-style:normal;font-weight:700}
-.drillCard .btn{display:inline-flex;align-items:center;min-height:52px;padding:6px 24px;border-radius:6px;background:var(--sheet);color:var(--ink);font-size:19px;font-weight:700}
-.drillCard:hover .btn{text-decoration:underline;text-underline-offset:4px}
 /* what you can do after the level */
 .cando{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 .cando summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
@@ -73,7 +68,10 @@ a.btn.big{min-height:52px;font-size:19px;padding-inline:24px}
 
 /* ---------- The three views: roadmap, grammar by level, vocabulary ---------- */
 .views{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
-.views button{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:6px 18px;min-height:44px}
+/* the speaking training is a page of its own, so it is a link next to the tabs */
+.views [role=tablist]{display:contents}
+.views a{display:inline-flex;align-items:center;text-decoration:none}
+.views button,.views a{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:6px 18px;min-height:44px}
 .views button[aria-selected=true]{background:var(--ink);color:var(--ground)}
 
 /* Grammar by level: one card per level, each with its colour */

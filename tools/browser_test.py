@@ -510,7 +510,7 @@ async def test_training(p, chrome):
     await pg.click('[data-lang=hu]')
     for v in ['today', 'verbs', 'nouns', 'connectors', 'talks']:
         await pg.click(f'[data-view={v}]'); text = await pg.inner_text('#app')
-        left = [w for w in ['Which', 'Start', 'Show', 'Search', 'Level', 'the ', 'Tap '] if re.search(r'\b' + w, text)]
+        left = [w for w in ['Which', 'Start', 'Show', 'Search', 'Level', 'the ', 'Tap '] if re.search((r'^' if w == 'Start' else r'\b') + w, text, re.M)]   # "dem Start" in an example is German
         r.ok(not left, f'{v}: English left in the Hungarian page: {left}')
     await pg.click('[data-view=today]'); await shot('hu')
     r.ok(not errors, f'script errors: {errors[:3]}')
