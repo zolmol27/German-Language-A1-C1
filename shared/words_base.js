@@ -144,6 +144,8 @@ wo|where|hol
 wohin|where (to)|hová
 woher|where from|honnan
 wie|how; like, as|hogyan; mint
+solange|as long as|amíg
+sobald|as soon as|amint
 worauf|on what, for what|min, mire
 woran|on what, of what|min, mire
 worüber|about what|miről, min
