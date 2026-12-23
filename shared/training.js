@@ -121,7 +121,7 @@ function setup() {
   return `<div class="counts"><p><b>${due()}</b>${t('cards are waiting today')}</p><p><b>${known.length}</b>${t('cards in training')}</p><p><b>${known.filter(c => c.b >= FLUENT).length}</b>${t('cards are fluent')}</p>${streak() ? `<p><b>${streak()}</b>${t('days in a row')}</p>` : ''}</div>
   <div class="sheet setup"><h2>${t('Cards against the clock')}</h2><p class="lead">${t('Read the sentence, say it in German out loud, then turn the card. Be honest: only “fluent” if it came without searching.')}</p>
   <div class="rows"><h3>${t('What')}</h3><div class="picks">${DECKS.map(([k, n]) => chip('decks', k, t(n), k === 's' && !chapterCards.length)).join('')}</div>
-  <h3>${t('Level')}</h3><div class="picks">${LEVELS.map(l => chip('levels', l.id, l.id)).join('')}</div>
+  <h3>${t('Level')}</h3><div class="picks">${LEVELS.filter(l => all().some(c => c.l === l.id)).map(l => chip('levels', l.id, l.id)).join('')}</div>
   <h3>${t('How many')}</h3>${seg('n', [10, 20, 30], s.n, x => x)}
   <h3>${t('Time per card')}</h3>${seg('sec', [15, 10, 7, 5], s.sec, x => t('{n} s', { n: x }))}</div>
   ${chapterCards.length ? '' : `<p class="trq">${t('Your chapter sentences appear here once you have started a chapter.')}</p>`}

@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Chapter 2, level B1: Die Wohnung ohne Küche (The flat without a kitchen)
+   Chapter 22, level B1: Die Wohnung ohne Küche (The flat without a kitchen)
    Grammar: dass and ob; indirect questions; the infinitive with zu; verbs with
    a fixed preposition (suchen nach, sich kümmern um, abhängen von …).
    Listening: a voicemail, an announcement, a conversation, a radio item.
-   Content only; the page is ch02.html, the engine ../shared/workbook.js.
+   Content only; the page is ch22.html, the engine ../shared/workbook.js.
    ========================================================================== */
 Workbook.chapter({
-id:'ch02',n:2,level:'B1',
+id:'ch22',n:22,level:'B1',
 title:'Die Wohnung ohne Küche',
 titles:{en:'The flat without a kitchen',hu:'A lakás konyha nélkül'},
 blurb:{en:'Forty people want the same flat. The landlady has only one question: can you cook without a stove?',hu:'Negyven ember akarja ugyanazt a lakást. A tulajdonosnőnek egyetlen kérdése van: tudsz tűzhely nélkül főzni?'},
@@ -21,7 +21,7 @@ pages:
 "„Und ich möchte wissen, wo die Küche ist!“, rief ein Mann aus dem Zimmer hinten links. Es war leer. Kein Herd, kein Kühlschrank, [nicht einmal|not even|még … sem] eine Spüle. Aus der Wand hingen drei Kabel.",
 "„In Deutschland ist das ganz normal“, erklärte Frau Brandt. „Hier bringt man seine Küche mit.“",
 "„Wissen Sie, was das kostet?“, fragte der Mann und ging. Zwanzig Leute gingen mit. Die anderen wollten wissen, ob die Miete dann niedriger ist.",
-"Nora fragte nichts. Sie stand am Fenster und interessierte sich für den Balkon. Dort wuchs Basilikum in einem alten Gummistiefel.",
+"Nora fragte nichts. Sie stand am Fenster und interessierte sich für den Balkon. Dort wuchs Basilikum in einem gelben Gummistiefel.",
 "„Es hängt alles von einer Sache ab“, sagte Frau Brandt. „Kochen Sie heute Abend für mich. Hier, in diesem Zimmer. Um sieben habe ich Hunger.“",
 "„Ohne Herd?“",
 "„Ohne Herd.“",
@@ -50,7 +50,7 @@ dict:{
 "pünktlich":["on time","pontosan"],"bezahlen":["pay","fizetnek"],"nämlich":["you see (gives the reason)","ugyanis"],"kochen":["to cook","főzni"],"nickten":["nodded","bólintottak"],"nickte":["nodded","bólogatott"],"stark":["hard, strongly","erősen"],"Hut":["hat","kalap"],"verlor":["lost","elvesztette"],
 "hinten":["at the back","hátul"],"Herd":["stove","tűzhely"],"Kühlschrank":["fridge","hűtőszekrény"],"Spüle":["sink","mosogató"],"Wand":["wall","fal"],"Wände":["walls","falak"],"hingen":["were hanging","lógtak"],"Kabel":["cables","kábelek"],
 "Deutschland":["Germany","Németország"],"normal":["normal","normális"],"bringt":["(bringt … mit) brings along","(bringt … mit) magával hozza"],"erklärte":["explained","magyarázta"],"kostet":["costs","kerül valamennyibe"],"Miete":["rent","lakbér"],"niedriger":["lower","alacsonyabb"],
-"interessierte":["(sich interessieren für) was interested in","(sich interessieren für) érdeklődött"],"wuchs":["was growing","nőtt"],"Basilikum":["basil","bazsalikom"],"Gummistiefel":["rubber boot","gumicsizma"],
+"interessierte":["(sich interessieren für) was interested in","(sich interessieren für) érdeklődött"],"wuchs":["was growing","nőtt"],"Basilikum":["basil","bazsalikom"],"gelben":["yellow","sárga"],"Gummistiefel":["rubber boot","gumicsizma"],
 "hängt":["(abhängen von) depends on","(abhängen von) függ valamitől"],"Hunger":["hunger; (Hunger haben) to be hungry","éhség; (Hunger haben) éhes"],"ziemlich":["rather, pretty","meglehetősen"],"Übrig":["(übrig bleiben) to be left","(übrig bleiben) megmaradni"],
 "blieben":["were left, stayed","maradtak"],"Student":["student","egyetemista"],"Paar":["couple","pár"],"versuchte":["tried","megpróbált"],"ruhig":["calm","nyugodt"],"Koffer":["suitcase","bőrönd"],"Messer":["knife","kés"],
 "Taschenlampe":["torch","zseblámpa"],"Regenschirm":["umbrella","esernyő"],"Rezept":["recipe","recept"],"Wasserkocher":["kettle","vízforraló"],"lieh":["(sich leihen) borrowed","(sich leihen) kölcsönkért"],"bat":["(bitten um) asked for","(bitten um) kért"],

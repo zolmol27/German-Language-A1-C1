@@ -76,7 +76,7 @@ NO_SR = 'window.SpeechRecognition=window.webkitSpeechRecognition=undefined;'
 TESTS = []
 
 
-def case(name, device='mac-chrome', setup='', plan=None, page='chapters/ch01.html#translate', fast=FAST):
+def case(name, device='mac-chrome', setup='', plan=None, page='chapters/ch21.html#translate', fast=FAST):
     def add(f):
         TESTS.append((name, device, setup, plan or [], page, fast, f))
         return f
@@ -352,7 +352,7 @@ WEB = 'https://workbook.test/'
 async def on_web(p):
     async def serve(route): await route.fulfill(path=os.path.join(ROOT, *route.request.url.split('?')[0].split('#')[0].split('/')[3:]))
     await p.pg.context.route(WEB + '**', serve)
-    await p.pg.goto(WEB + 'chapters/ch01.html#translate'); await p.js(FAST); await p.wait(.2)
+    await p.pg.goto(WEB + 'chapters/ch21.html#translate'); await p.js(FAST); await p.wait(.2)
 
 @case('web: "no internet" is told from "the service is down"', setup='')
 async def _(p):

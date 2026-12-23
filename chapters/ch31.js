@@ -1,15 +1,15 @@
 /* ==========================================================================
-   Chapter 11, level B2: Das Vorstellungsgespräch im Regen (The job interview
+   Chapter 31, level B2: Das Vorstellungsgespräch im Regen (The job interview
    in the rain)
    Grammar: your career in order (nachdem, anschließend, seitdem, derzeit);
    adjectives and nouns with a fixed preposition; two-part connectors; verbs
    with a fixed preposition for the job interview.
    Listening: a voicemail, a radio interview, a job interview; dictation.
-   Content only; the page is ch11.html, the engine ../shared/workbook.js.
+   Content only; the page is ch31.html, the engine ../shared/workbook.js.
    This chapter is the reference for the format of the B2 and C1 chapters.
    ========================================================================== */
 Workbook.chapter({
-id:'ch11',n:11,level:'B2',
+id:'ch31',n:31,level:'B2',
 title:'Das Vorstellungsgespräch im Regen',
 titles:{en:'The job interview in the rain',hu:'Állásinterjú az esőben'},
 blurb:{en:'Two bosses, three questions and an umbrella that won’t open. Nora has to decide what she says about it.',hu:'Két főnöknő, három kérdés és egy esernyő, amely nem nyílik ki. Norának el kell döntenie, mit mond róla.'},

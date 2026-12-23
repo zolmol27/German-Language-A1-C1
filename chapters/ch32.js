@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Chapter 12, level B2: Die ersten hundert Tage (The first hundred days)
+   Chapter 32, level B2: Die ersten hundert Tage (The first hundred days)
    Grammar: the passive with modal verbs; sich lassen, sein + zu, -bar; steps
    in time (sobald, solange, bis, daraufhin); verbs with a fixed preposition
    for processes.
    Listening: a call to the help desk, an introduction for new people, a radio
    report; dictation.
-   Content only; the page is ch12.html, the engine ../shared/workbook.js.
+   Content only; the page is ch32.html, the engine ../shared/workbook.js.
    ========================================================================== */
 Workbook.chapter({
-id:'ch12',n:12,level:'B2',
+id:'ch32',n:32,level:'B2',
 title:'Die ersten hundert Tage',
 titles:{en:'The first hundred days',hu:'Az első száz nap'},
 blurb:{en:'Every umbrella needs form 27B. Everybody signs it, nobody knows why. Nora follows one form through the whole house.',hu:'Minden esernyőhöz kell a 27B nyomtatvány. Mindenki aláírja, senki sem tudja, miért. Nora végigkövet egyet az egész házon.'},

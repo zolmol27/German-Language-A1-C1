@@ -145,6 +145,10 @@ wohin|where (to)|hová
 woher|where from|honnan
 wie|how; like, as|hogyan; mint
 solange|as long as|amíg
+angesichts|in view of|tekintettel valamire
+wenngleich|although|noha
+ungeachtet|regardless of|valamitől függetlenül
+insofern|in that respect|ennyiben
 sobald|as soon as|amint
 worauf|on what, for what|min, mire
 woran|on what, of what|min, mire

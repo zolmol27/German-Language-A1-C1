@@ -16,7 +16,7 @@ const R = () => window.ROADMAP, LV = id => window.LEVELS.find(x => x.id === id),
 // Rules every chapter follows. tools/check.js enforces the measurable ones.
 const RULES = `CONTENT RULES
 Story
-- The next episode of Nora's story: original and playful, with a small mystery or surprise, real dialogue in „…“, characters with a personality, and a warm or funny ending. It must also make sense to somebody who opens only this chapter.
+- The next episode of the story (Lili in A1 and A2, Nora from B1 on): original and playful, with a small mystery or surprise, real dialogue in „…“, characters with a personality, and a warm or funny ending. It must also make sense to somebody who opens only this chapter.
 - Exactly 2 pages of about 260 to 330 words each (fewer when there are many short dialogue lines; the checker allows 240 to 400), so each page fills an A4 sheet when printed without spilling over; the browser test measures this.
 - Use this chapter's grammar, connectors and verbs many times, naturally. For each grammar card, list in "targets" at least 3 forms of that rule that appear in the story.
 - Reuse at least 10 words from earlier chapters (60 in a review chapter), so learners meet them again.
@@ -25,7 +25,7 @@ Story
 
 Words
 - 40 new words in 5 groups of 8, all in the story and none taught in an earlier chapter: nouns with their article, verbs in the infinitive (English starts with "to "), adjectives without an ending. "forms": the other forms in the story; "ok": other accepted answers; "sep": the prefix that splits off (vor in vorstellen); "note" {en,hu} optional.
-- One group is the eight verbs with a fixed preposition from the plan, written "warten auf" with the case in "c":"Akk" or "Dat". Include connectors or linking phrases, and from B2 on noun-and-verb phrases (eine Entscheidung treffen).
+- One group holds the verbs with an extra word from the plan. From B1 on these are eight verbs with a fixed preposition; at A1 and A2 they are a mix of separable verbs, verbs with a preposition and fixed phrases. Write those with a preposition "warten auf", with the case in "c":"Akk" or "Dat". They may repeat a verb from an earlier chapter; the other words may not. Include connectors or linking phrases, and from B2 on noun-and-verb phrases (eine Entscheidung treffen).
 - Practical words: what people really use when they talk about their life and their work. No rare words for their own sake.
 - No English or Hungarian meaning twice. At least 12 single words of 3 to 11 letters (for the crossword).
 
@@ -41,10 +41,10 @@ Games (make them fun and different from the previous chapter)
 Connect and Talk: the heart of the chapter
 - choose: 8 sentences with one gap for a connector and 4 options. All options are real connectors; only one fits both the meaning and the word order. "why" says which of the two decides.
 - connect: 8 pairs of sentences (x, y) and the connector to use. "de" is the joined sentence; put every other correct order in "ok".
-- talk: one question to answer aloud for two minutes, about the learner's own life or work (from B2 on: something an interviewer or a colleague could ask). 3 to 5 steps with ready-made phrases ("Dadurch konnten wir …"), 6 to 12 key words, and an example answer of 90 to 200 words that uses the phrases.
+- talk: one question to answer aloud for two minutes, about the learner's own life or work (from B2 on: something an interviewer or a colleague could ask). 3 to 5 steps with ready-made phrases ("Dadurch konnten wir …"), 6 to 12 key words, and an example answer that uses the phrases (its length is under THIS CHAPTER).
 
 Exercises
-- 10 word partners with a word bank (pairs), 12 new everyday sentences with one gap (gaps), 10 sentences of 5 to 12 words to put in order (build; list other correct orders in "ok", cap:true when the first word is a noun or the polite Sie), 12 new sentences to translate (translate), 6 short sentences copied word for word from the story (fromStory), 3 writing tasks with 6 words each from the list and an example answer of 45 to 80 words that uses all six (write).
+- 10 word partners with a word bank (pairs), 12 new everyday sentences with one gap (gaps), 10 sentences of 5 to 12 words to put in order (build; list other correct orders in "ok", cap:true when the first word is a noun or the polite Sie), 12 new sentences to translate (translate), 6 short sentences copied word for word from the story (fromStory), 3 writing tasks with 6 words each from the list and an example answer that uses all six (write; its length is under THIS CHAPTER).
 - No German sentence twice across the exercises.
 - The learner always goes from English or Hungarian into German, never the reverse.
 - "you" means du. Where the German uses the polite Sie, mark it: (polite) in English, (magázva) or Ön in Hungarian.
@@ -61,12 +61,12 @@ const REVIEW = `THIS IS A CHALLENGE-AND-REVIEW CHAPTER
 - The story brings back characters and places from the whole level, and uses the grammar of every chapter of the level.
 - At least 30 of the 40 words come from earlier chapters of the level (the ones learners most often forget); up to 10 are new.
 - One review card per grammar group in the plan, then the challenge card: each card's text sums up the rules briefly, and its drill mixes them.
-- Challenge: the translate sentences are longer (6 words or more) and combine two grammar points; the writing tasks ask for 70 to 110 words; the connector tasks mix the whole level.`;
+- Challenge: the translate sentences are longer (6 words or more) and combine two grammar points; the example answers of the writing tasks are 25 words longer; the connector tasks mix the whole level.`;
 
 // Compact description of the file, in case the example chapter isn't attached
-const FORMAT = `FILE FORMAT (follow chapters/ch01.js exactly; this is a summary)
+const FORMAT = `FILE FORMAT (follow chapters/ch21.js exactly; this is a summary)
 Workbook.chapter({
-  id:'chNN', n:NN, level:'B1' (or B2, C1), review:true only for chapters 10, 20 and 30, title:'German title',
+  id:'chNN', n:NN, level:'B1' (or A1, A2, B2, C1), review:true only for the last chapter of a level (10, 20, 30, 40, 50), title:'German title',
   titles:{en,hu}, blurb:{en,hu}, names:['Names that keep their capital letter in Build'],
   pages:[[paragraphs of page 1],[paragraphs of page 2]],
   dict:{'Wort':['English','Hungarian']},
@@ -107,30 +107,34 @@ const list = a => a.map(x => '- ' + x).join('\n');
 
 /** n: chapter number; w: {idea, words, wishes, review}; built: {id: chapter data} found in the folder */
 function chapter(n, w, built) {
-  const c = R().find(x => x.n === n), before = R().filter(x => x.n < n), pad = String(n).padStart(2, '0'), plan = `shared/plan_${c.level.toLowerCase()}.js`;
+  // Somebody may start at A1 or at B1 (start in levels.js), so only chapters from there on count as known
+  const c = R().find(x => x.n === n), start = Math.max(...window.LEVELS.filter(l => l.start && l.chapters[0] <= n).map(l => l.chapters[0]));
+  const before = R().filter(x => x.n < n && x.n >= start), beginner = c.level[0] === 'A', pad = String(n).padStart(2, '0'), plan = `shared/plan_${c.level.toLowerCase()}.js`;
   const learned = before.flatMap(b => built[b.id] ? built[b.id].vocab.flatMap(g => g.words.map(v => v.de)) : []);
   const missing = before.filter(b => !built[b.id]).map(b => b.n);
   const lv = LV(c.level), items = Object.values(SYL()).flat().filter(x => (c.covers || []).includes(x.id));
-  return `Build chapter ${n} of my German workbook "Raus mit der Sprache!": offline HTML pages for levels B1 to C1, 10 chapters per level.
+  return `Build chapter ${n} of my German workbook "Raus mit der Sprache!": offline HTML pages for levels A1 to C1, 10 chapters per level.
 
 WHO IT IS FOR
-- I understand a lot of German but I can't speak it fluently. I need to translate into German, connect my sentences and say them aloud, again and again.
+${beginner ? `- ${c.level === 'A1' ? 'Beginners who start from zero' : 'People who have finished level A1'}. They want to speak from the first chapter: short sentences they can use the same day, said aloud, again and again. Go in small steps, repeat a lot, and explain without grammar jargon.`
+    : "- I understand a lot of German but I can't speak it fluently. I need to translate into German, connect my sentences and say them aloud, again and again."}
 - Everything the learner reads is in English and Hungarian ({en, hu}); the German is the same for both.
-- B2 and C1 lean towards work: explaining projects and processes, and answering in interviews.
+${beginner ? '- Everyday life comes first: people, food, home, the city, health, work.' : '- B2 and C1 lean towards work: explaining projects and processes, and answering in interviews.'}
 
 WHAT I'M ATTACHING
-- The project folder as a zip. Read README.md, shared/levels.js, ${plan}, chapters/${c.level === 'B1' ? 'ch01.js' : 'ch11.js'} (the reference for the format and the quality), tools/check.js and tools/browser_test.py first. If the zip is missing, ask me for it before you start.
+- The project folder as a zip. Read README.md, shared/levels.js, ${plan}, chapters/${/B2|C1/.test(c.level) ? 'ch31.js' : 'ch21.js'} (the reference for the format and the quality${beginner ? '; its German is too difficult for this level' : ''}), tools/check.js and tools/browser_test.py first. If the zip is missing, ask me for it before you start.
 
 THIS CHAPTER
-- Files to make: chapters/ch${pad}.js (the content) and chapters/ch${pad}.html (a copy of ch01.html with the title and the last script line changed).
+- Files to make: chapters/ch${pad}.js (the content) and chapters/ch${pad}.html (a copy of ch21.html with the title and the last script line changed).
 - Chapter ${n}, level ${c.level}${c.review ? ', challenge and review' : ''}: "${c.title}" (${c.titles.en}; ${c.titles.hu})
 - Story language: ${lv.story}
 - Listening: like the listening paper of the ${lv.exam}, ${lv.words[0]} to ${lv.words[1]} words per document
+- Example answers: ${lv.talk[0]} to ${lv.talk[1]} words in Talk, ${lv.write[0]} to ${lv.write[1]} words in Write
 - Theme and word field: ${c.theme.en}
 - Grammar to teach, one rule card each:
 ${list(c.grammar.map(g => g.en))}
 - Connectors to train: ${c.conn.join(', ')}
-- Verbs with a fixed preposition to teach: ${c.vp.join(', ')}
+- ${beginner ? 'Verbs with an extra word' : 'Verbs with a fixed preposition'} to teach: ${c.vp.join(', ')}
 - Level checklist items this chapter must cover (${plan}):
 ${list(items.map(x => `${x.id}: ${x.en}`))}
 - Story idea: ${w.idea && w.idea.trim() || c.idea.en}
@@ -138,9 +142,9 @@ ${list(items.map(x => `${x.id}: ${x.en}`))}
 
 WHAT CAME BEFORE
 - Grammar already taught (use it freely, don't teach it again):
-${before.length ? list(before.map(b => `Chapter ${b.n}: ${b.grammar.map(g => g.en).join('; ')}`)) : '- Nothing yet in this course: it starts with solid A2.'}
-- Earlier stories, all about Nora (keep to them, don't repeat them):
-${before.length ? list(before.map(b => `${b.title}: ${b.idea.en}`)) : '- None: this is the first chapter.'}${w.review !== false && learned.length ? `
+${before.length ? list(before.map(b => `Chapter ${b.n}: ${b.grammar.map(g => g.en).join('; ')}`)) : beginner ? '- Nothing yet: this is the very first chapter.' : '- Nothing yet in this part of the course: B1 starts with solid A2.'}
+- Earlier stories, all about ${beginner ? 'Lili and the house of Frau Brandt in Regenfurt' : 'Nora'} (keep to them, don't repeat them):
+${before.length ? list(before.map(b => `${b.title}: ${b.idea.en}`)) : `- None: ${beginner ? 'Lili' : 'Nora'}'s story begins here.`}${w.review !== false && learned.length ? `
 - Words already learned. Reuse them in the story and exercises for review, but don't make them new words:
 ${learned.join(', ')}` : ''}${missing.length ? `
 - Chapters ${missing.join(', ')} are not built yet; assume their grammar is known anyway.` : ''}

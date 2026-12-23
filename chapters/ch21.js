@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Chapter 1, level B1: Der falsche Koffer (The wrong suitcase)
+   Chapter 21, level B1: Der falsche Koffer (The wrong suitcase)
    Grammar: Perfekt or Präteritum; weil and da with the verb at the end; denn,
    deshalb, nämlich with the verb second; verbs with a fixed preposition.
    Listening: a station announcement, a voicemail, a radio item, a conversation.
-   Content only; the page is ch01.html, the engine ../shared/workbook.js.
+   Content only; the page is ch21.html, the engine ../shared/workbook.js.
    This chapter is the reference for the format of all the others.
    ========================================================================== */
 Workbook.chapter({
-id:'ch01',n:1,level:'B1',
+id:'ch21',n:21,level:'B1',
 title:'Der falsche Koffer',
 titles:{en:'The wrong suitcase',hu:'A rossz bőrönd'},
 blurb:{en:'Nora arrives in a new city and opens her suitcase. Fifteen white shirts, a strange umbrella and a note: none of it is hers.',hu:'Nora megérkezik egy új városba, és kinyitja a bőröndjét. Tizenöt fehér ing, egy furcsa esernyő és egy cédula: egyik sem az övé.'},

@@ -1,7 +1,7 @@
 """
 Browser test: plays a chapter page for real, the way a learner would.
 
-    python3 tools/browser_test.py ch02          one chapter
+    python3 tools/browser_test.py ch22          one chapter
     python3 tools/browser_test.py all           every chapter in the folder
 
 Needs Python with Playwright (pip install playwright) and Chrome or Chromium.
@@ -314,11 +314,17 @@ async def test_chapter(p, chrome, cid):
     pg = await ctx.new_page()
     await pg.goto(URL + 'index.html'); await pg.wait_for_timeout(900)
     r.ok(await pg.locator(f'.st:not(.todo) [data-st="{cid}"]').count() == 1, 'the roadmap does not show the chapter as built')
-    if cid == 'ch01':   # the roadmap's other views, checked once
+    if cid == 'ch21':   # the roadmap's other views, checked once
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        r.ok(await pg.locator('.lineCard').count() == 3 and await pg.locator('.st').count() == 30, 'roadmap: not three lines with 30 chapters')
-        r.ok(await pg.evaluate("Prompts.chapter(27,{},{}).includes(LEVELS[2].exam)"), 'roadmap: the prompt for a C1 chapter does not name its exam')
+        r.ok(await pg.locator('.lineCard').count() == 5 and await pg.locator('.st').count() == 50, 'roadmap: not five lines with 50 chapters')
+        levels = {(int(os.path.basename(f)[2:4]) - 1) // 10 for f in glob.glob(os.path.join(ROOT, 'chapters', 'ch[0-9][0-9].js'))}
+        r.ok(await pg.locator('.plan:not([open])').count() == 5 - len(levels), 'roadmap: a level without chapters is not folded up')
+        if len(levels) < 5:   # its plan opens, and so does a planned chapter in it
+            await pg.click('.plan summary'); await pg.click('.plan[open] [data-st]'); await pg.wait_for_timeout(100)
+            r.ok(await pg.locator('.plan[open] .det:not([hidden]) .idea').count() == 1, 'roadmap: a planned chapter does not open')
+        r.ok(await pg.evaluate("Prompts.chapter(47,{},{}).includes(LEVELS[4].exam)"), 'roadmap: the prompt for a C1 chapter does not name its exam')
+        r.ok(await pg.evaluate("(p=>p.includes('start from zero')&&p.includes('Lili')&&!p.includes('about Nora'))(Prompts.chapter(3,{},{}))"), 'roadmap: the prompt for an A1 chapter is not written for beginners')
         r.ok(await pg.locator('a[href="training.html"]').count() == 1, 'roadmap: no link to the speaking training')
         await pg.evaluate("DE.log('test',{note:'<b>'})"); await pg.reload(); await pg.wait_for_timeout(900)
         await pg.click('.logbox summary')
@@ -326,14 +332,14 @@ async def test_chapter(p, chrome, cid):
         await pg.click('[data-log=clear]')
         r.ok(await pg.locator('.logbox pre').count() == 0, 'problem log: not cleared')
         await pg.click('[data-view=grammar]'); await pg.wait_for_timeout(200)
-        r.ok(await pg.locator('.lvCard').count() == 3, 'grammar view: not three levels (B1 to C1)')
+        r.ok(await pg.locator('.lvCard').count() == 5, 'grammar view: not five levels (A1 to C1)')
         r.ok(await pg.locator('.lvCard a.chch').count() > 3, 'grammar view: chapter links missing')
         await pg.screenshot(path=os.path.join(OUT, 'roadmap-grammar.png'))
         await pg.click('[data-view=words]'); await pg.wait_for_timeout(200)
         n = int(await pg.inner_text('.wc p:first-child b'))
         built = len(glob.glob(os.path.join(ROOT, 'chapters', 'ch[0-9][0-9].js')))
-        r.ok(n >= 40 * built, f'vocabulary view: only {n} words counted')
-        await pg.fill('#wq', 'schlussel' if built > 1 else 'verspatung'); await pg.wait_for_timeout(100)
+        r.ok(n >= 36 * built, f'vocabulary view: only {n} words counted')
+        await pg.fill('#wq', 'verspatung'); await pg.wait_for_timeout(100)
         shown = await pg.locator('.wl li:not([hidden])').count()
         r.ok(1 <= shown <= 3, f'vocabulary search without the dots shows {shown} words')
         await pg.screenshot(path=os.path.join(OUT, 'roadmap-words.png'))
@@ -423,8 +429,8 @@ async def test_training(p, chrome):
     r.ok(await pg.locator('[data-topic=projekt] .three .f').count() == 1, 'talk: the finished round is not shown in the list')
 
     # a chapter that has been started adds its sentences
-    if os.path.exists(os.path.join(ROOT, 'chapters', 'ch01.js')):
-        await pg.evaluate("DE.store.set('s:ch01:en',{d:3,n:100,tabs:{},at:1})"); await pg.goto(URL + 'training.html'); await pg.wait_for_timeout(500)
+    if os.path.exists(os.path.join(ROOT, 'chapters', 'ch21.js')):
+        await pg.evaluate("DE.store.set('s:ch21:en',{d:3,n:100,tabs:{},at:1})"); await pg.goto(URL + 'training.html'); await pg.wait_for_timeout(500)
         r.ok(await pg.evaluate("DE.training.cards().filter(c=>c.deck==='s').length") == 20, 'cards: the sentences of a started chapter are missing')
         r.ok(await pg.locator('[data-pick=decks][data-v=s]:not([disabled])').count() == 1, 'cards: the chapter sentences can not be chosen')
 

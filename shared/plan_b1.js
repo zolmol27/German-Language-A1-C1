@@ -1,20 +1,8 @@
 /* ==========================================================================
-   Level B1: its checklist and the plan of chapters 1 to 10.
-
-   SYLLABUS[level]: what the level should cover. Three kinds of item:
-     G  grammar (with a short German example, "ex")   V  vocabulary topics   C  what you can do
-   Every chapter lists the items it covers ("covers"); tools/coverage.js checks
-   that nothing is left out, the roadmap ticks the "can do" items, and its
-   Grammar view is drawn from the G items.
-
-   ROADMAP: one entry per chapter.
-     focus, theme, grammar, idea   shown on the roadmap and given to the prompt
-     conn    the connectors the chapter trains
-     vp      its eight verbs with a fixed preposition (Verben mit festen Präpositionen)
-     sort    ideas for the sorting games
+   Level B1: its checklist and the plan of chapters 21 to 30.
+   Nora's story begins here, and so can a learner who already knows some
+   German. Same format as plan_a1.js, which must be loaded first.
    ========================================================================== */
-window.SYLLABUS = {};
-window.ROADMAP = [];
 SYLLABUS.B1 = [
 {id:'b1g1',k:'G',en:'Perfekt or Präteritum: which past, when',hu:'Perfekt vagy Präteritum: melyik múlt idő mikor',ex:'Ich habe gewartet. Der Zug war voll.'},
 {id:'b1g2',k:'G',en:'Reasons: weil, da, denn, deshalb, nämlich',hu:'Okok: weil, da, denn, deshalb, nämlich',ex:'Ich kam zu spät, weil der Zug stand.'},
@@ -58,70 +46,70 @@ SYLLABUS.B1 = [
 {id:'b1c9',k:'C',en:'Compare things and argue for one of them',hu:'Összehasonlítani dolgokat, és érvelni az egyik mellett'},
 {id:'b1c10',k:'C',en:'Write a personal letter and a short application',hu:'Személyes levelet és rövid jelentkezést írni'}];
 ROADMAP.push(
-{id:'ch01',n:1,level:'B1',title:'Der falsche Koffer',titles:{en:'The wrong suitcase',hu:'A rossz bőrönd'},
+{id:'ch21',n:21,level:'B1',title:'Der falsche Koffer',titles:{en:'The wrong suitcase',hu:'A rossz bőrönd'},
  focus:{en:'two past tenses; weil, denn, deshalb',hu:'két múlt idő; weil, denn, deshalb'},
  theme:{en:'Arriving in a new city, trains, a mix-up',hu:'Érkezés egy új városba, vonatok, egy csere'},
  grammar:[{en:'Perfekt or Präteritum in one story',hu:'Perfekt vagy Präteritum egy történetben'},{en:'weil and da: the verb goes to the end',hu:'weil és da: az ige a végére kerül'},{en:'denn, deshalb, nämlich: the verb stays in second place',hu:'denn, deshalb, nämlich: az ige a második helyen marad'},{en:'Verbs with a fixed preposition: warten auf, denken an',hu:'Vonzatos igék: warten auf, denken an'}],
  idea:{en:'Nora arrives in a new city and opens her suitcase. It isn’t hers: inside are fifteen white shirts, a strange umbrella and a note.',hu:'Nora megérkezik egy új városba, és kinyitja a bőröndjét. Nem az övé: tizenöt fehér ing, egy furcsa esernyő és egy cédula van benne.'},
  sort:'haben / sein in the Perfekt; verb second / verb last',conn:['weil','da','denn','deshalb','nämlich'],
  vp:['warten auf','denken an','sich erinnern an','sich entschuldigen für','sich ärgern über','fragen nach','gehören zu','sich freuen über'],covers:['b1g1','b1g2','b1g20','b1g21','b1v1','b1c1','b1c2']},
-{id:'ch02',n:2,level:'B1',title:'Die Wohnung ohne Küche',titles:{en:'The flat without a kitchen',hu:'A lakás konyha nélkül'},
+{id:'ch22',n:22,level:'B1',title:'Die Wohnung ohne Küche',titles:{en:'The flat without a kitchen',hu:'A lakás konyha nélkül'},
  focus:{en:'dass, ob, indirect questions, zu',hu:'dass, ob, függő kérdések, zu'},
  theme:{en:'Looking at a flat, moving in, neighbours',hu:'Lakásnézés, beköltözés, szomszédok'},
  grammar:[{en:'dass and ob',hu:'dass és ob'},{en:'Indirect questions: Wissen Sie, wo …?',hu:'Függő kérdések: Wissen Sie, wo …?'},{en:'The infinitive with zu',hu:'Főnévi igenév zu-val'},{en:'Verbs with a fixed preposition: suchen nach, sich kümmern um',hu:'Vonzatos igék: suchen nach, sich kümmern um'}],
  idea:{en:'The flat is perfect: bright, cheap, a balcony. Only one room is empty, and in Germany that is quite normal. Nora cooks her first dinner without a stove.',hu:'A lakás tökéletes: világos, olcsó, erkélyes. Csak egy helyiség üres, és Németországban ez teljesen normális. Nora tűzhely nélkül főzi meg az első vacsoráját.'},
  sort:'dass / ob; with zu / without zu',conn:['dass','ob','also','außerdem','stattdessen'],
  vp:['suchen nach','sich kümmern um','sich interessieren für','träumen von','bitten um','sich gewöhnen an','abhängen von','sich einigen auf'],covers:['b1g3','b1g4','b1g20','b1v2','b1c3']},
-{id:'ch03',n:3,level:'B1',title:'Als Oma Skateboard fuhr',titles:{en:'When Grandma rode a skateboard',hu:'Amikor nagymama gördeszkázott'},
+{id:'ch23',n:23,level:'B1',title:'Als Oma Skateboard fuhr',titles:{en:'When Grandma rode a skateboard',hu:'Amikor nagymama gördeszkázott'},
  focus:{en:'als, wenn, während, nachdem',hu:'als, wenn, während, nachdem'},
  theme:{en:'Family, childhood, an old film reel',hu:'Család, gyerekkor, egy régi filmtekercs'},
  grammar:[{en:'als or wenn',hu:'als vagy wenn'},{en:'während, bevor, seit',hu:'während, bevor, seit'},{en:'nachdem and the Plusquamperfekt',hu:'nachdem és a Plusquamperfekt'},{en:'Verbs with a fixed preposition: erzählen von, lachen über',hu:'Vonzatos igék: erzählen von, lachen über'}],
  idea:{en:'Nora’s grandmother sends a film from 1974. It shows somebody racing down a hill on a board, and Nora thought she knew her family.',hu:'Nora nagymamája elküld egy 1974-es filmet. Valaki egy deszkán száguld le egy dombról, pedig Nora azt hitte, ismeri a családját.'},
  sort:'als / wenn; before / at the same time / after',conn:['als','wenn','während','bevor','nachdem','seitdem'],
  vp:['erzählen von','lachen über','sich fürchten vor','aufhören mit','glauben an','sich verabschieden von','staunen über','aufpassen auf'],covers:['b1g5','b1g6','b1g20','b1v3','b1c4','b1c1']},
-{id:'ch04',n:4,level:'B1',title:'Das Fest im Hinterhof',titles:{en:'The party in the backyard',hu:'Ünnep a hátsó udvarban'},
+{id:'ch24',n:24,level:'B1',title:'Das Fest im Hinterhof',titles:{en:'The party in the backyard',hu:'Ünnep a hátsó udvarban'},
  focus:{en:'obwohl, trotzdem, adjective endings',hu:'obwohl, trotzdem, melléknévragozás'},
  theme:{en:'Neighbours, cooking, noise and rain',hu:'Szomszédok, főzés, zaj és eső'},
  grammar:[{en:'obwohl and trotzdem: same idea, different word order',hu:'obwohl és trotzdem: ugyanaz a gondolat, más szórend'},{en:'zwar … aber',hu:'zwar … aber'},{en:'Adjective endings after ein, der and nothing',hu:'Melléknévragozás ein, der után és névelő nélkül'},{en:'Verbs with a fixed preposition: einladen zu, sich beschweren über',hu:'Vonzatos igék: einladen zu, sich beschweren über'}],
  idea:{en:'Everybody in the house brings one dish and one complaint. Then it rains, the grill goes out and the real party starts in the stairwell.',hu:'A házban mindenki hoz egy ételt és egy panaszt. Aztán elered az eső, kialszik a grill, és a lépcsőházban kezdődik az igazi buli.'},
  sort:'der / die / das endings; obwohl / trotzdem / zwar',conn:['obwohl','trotzdem','zwar … aber','dennoch','sondern'],
  vp:['einladen zu','sich beschweren über','teilnehmen an','danken für','riechen nach','schmecken nach','sich unterhalten über','streiten über'],covers:['b1g7','b1g8','b1g20','b1v4','b1c5']},
-{id:'ch05',n:5,level:'B1',title:'Wenn ich du wäre',titles:{en:'If I were you',hu:'Ha én te lennék'},
+{id:'ch25',n:25,level:'B1',title:'Wenn ich du wäre',titles:{en:'If I were you',hu:'Ha én te lennék'},
  focus:{en:'würde, hätte, wäre; advice',hu:'würde, hätte, wäre; tanácsok'},
  theme:{en:'Health, feelings, too much advice',hu:'Egészség, érzések, túl sok tanács'},
  grammar:[{en:'Konjunktiv II: würde, hätte, wäre',hu:'Feltételes mód: würde, hätte, wäre'},{en:'Imagined situations: Wenn ich …, würde ich …',hu:'Elképzelt helyzetek: Wenn ich …, würde ich …'},{en:'Advice and polite requests: sollte, könnte, an deiner Stelle',hu:'Tanács és udvarias kérés: sollte, könnte, an deiner Stelle'},{en:'Verbs with a fixed preposition: achten auf, verzichten auf',hu:'Vonzatos igék: achten auf, verzichten auf'}],
  idea:{en:'Nora has a cold, and the whole house knows the only right cure. Seven neighbours, seven opinions, one onion in a sock.',hu:'Nora megfázott, és az egész ház tudja az egyetlen jó gyógymódot. Hét szomszéd, hét vélemény, egy hagyma a zokniban.'},
  sort:'real / imagined; advice / wish / request',conn:['wenn','falls','sonst','deswegen','an deiner Stelle'],
  vp:['achten auf','verzichten auf','leiden an','raten zu','sich entscheiden für','zweifeln an','sich sorgen um','sich verlieben in'],covers:['b1g9','b1g10','b1g20','b1v5','b1c6']},
-{id:'ch06',n:6,level:'B1',title:'Der Mann, der alles repariert',titles:{en:'The man who repairs everything',hu:'A férfi, aki mindent megjavít'},
+{id:'ch26',n:26,level:'B1',title:'Der Mann, der alles repariert',titles:{en:'The man who repairs everything',hu:'A férfi, aki mindent megjavít'},
  focus:{en:'relative clauses, the genitive',hu:'vonatkozó mellékmondatok, birtokos eset'},
  theme:{en:'A repair café, tools, broken things',hu:'Javítókávézó, szerszámok, elromlott dolgok'},
  grammar:[{en:'Relative clauses: der, den, dem',hu:'Vonatkozó mellékmondatok: der, den, dem'},{en:'With a preposition: mit dem, für die, auf das',hu:'Elöljáróval: mit dem, für die, auf das'},{en:'The genitive; wegen, trotz',hu:'A birtokos eset; wegen, trotz'},{en:'Verbs with a fixed preposition: bestehen aus, sich auskennen mit',hu:'Vonzatos igék: bestehen aus, sich auskennen mit'}],
  idea:{en:'At the repair café Nora brings in the old umbrella. Herr Kranich looks at it for a long time and says: “I built this.”',hu:'Nora elviszi a régi esernyőt a javítókávézóba. Herr Kranich sokáig nézi, aztán azt mondja: „Ezt én készítettem.”'},
  sort:'der / den / dem; wegen / trotz',conn:['der, die, das','wegen','trotz','dessen, deren','sobald'],
  vp:['bestehen aus','sich auskennen mit','helfen bei','schützen vor','tauschen gegen','sich handeln um','suchen nach','umgehen mit'],covers:['b1g11','b1g12','b1g20','b1v6','b1c7']},
-{id:'ch07',n:7,level:'B1',title:'Um sechs am See',titles:{en:'At six by the lake',hu:'Hatkor a tónál'},
+{id:'ch27',n:27,level:'B1',title:'Um sechs am See',titles:{en:'At six by the lake',hu:'Hatkor a tónál'},
  focus:{en:'um … zu, damit; darauf, worauf',hu:'um … zu, damit; darauf, worauf'},
  theme:{en:'Cold water, early mornings, new friends',hu:'Hideg víz, korai reggelek, új barátok'},
  grammar:[{en:'um … zu or damit',hu:'um … zu vagy damit'},{en:'ohne … zu, statt … zu',hu:'ohne … zu, statt … zu'},{en:'da- and wo- words: darauf, worauf',hu:'da- és wo- szavak: darauf, worauf'},{en:'Verbs with a fixed preposition: sich vorbereiten auf, sich freuen auf',hu:'Vonzatos igék: sich vorbereiten auf, sich freuen auf'}],
  idea:{en:'Four people swim in the lake every morning, in every weather, without ever asking each other why. One day somebody asks.',hu:'Négy ember minden reggel úszik a tóban, minden időben, és sosem kérdezik meg egymástól, miért. Egy nap valaki megkérdezi.'},
  sort:'um … zu / damit; person (auf ihn) / thing (darauf)',conn:['um … zu','damit','ohne … zu','statt … zu','dafür'],
  vp:['sich vorbereiten auf','sich freuen auf','sich anmelden für','sich konzentrieren auf','sich treffen mit','überzeugen von','sich erholen von','reagieren auf'],covers:['b1g13','b1g14','b1g20','b1v7','b1c8']},
-{id:'ch08',n:8,level:'B1',title:'Hier wird nicht gehupt',titles:{en:'No honking here',hu:'Itt nem dudálunk'},
+{id:'ch28',n:28,level:'B1',title:'Hier wird nicht gehupt',titles:{en:'No honking here',hu:'Itt nem dudálunk'},
  focus:{en:'the passive, lassen',hu:'szenvedő szerkezet, lassen'},
  theme:{en:'City rules, an office, a small protest',hu:'Városi szabályok, egy hivatal, egy kis tiltakozás'},
  grammar:[{en:'The passive now and in the past',hu:'Szenvedő szerkezet jelen és múlt időben'},{en:'The passive with müssen, dürfen, können',hu:'Szenvedő szerkezet müssen, dürfen, können igével'},{en:'lassen: have it done, let it be',hu:'lassen: csináltatni, hagyni'},{en:'Verbs with a fixed preposition: sich halten an, sich wenden an',hu:'Vonzatos igék: sich halten an, sich wenden an'}],
  idea:{en:'A new sign appears in the street every night: “No sighing”, “Please greet the tree”. The office says it can’t be them.',hu:'Minden éjjel új tábla jelenik meg az utcában: „Sóhajtani tilos”, „Köszönj a fának”. A hivatal szerint nem ők voltak.'},
  sort:'active / passive; must be done / may be done',conn:['solange','bis','sowie','dagegen','jedoch'],
  vp:['sich halten an','sich wenden an','protestieren gegen','kämpfen für','sich erkundigen nach','sorgen für','diskutieren über','stimmen für'],covers:['b1g15','b1g16','b1g20','b1v8','b1c8','b1c3']},
-{id:'ch09',n:9,level:'B1',title:'Je später der Abend',titles:{en:'The later the evening',hu:'Minél később, annál szebb'},
+{id:'ch29',n:29,level:'B1',title:'Je später der Abend',titles:{en:'The later the evening',hu:'Minél később, annál szebb'},
  focus:{en:'je … desto, entweder … oder, werden',hu:'je … desto, entweder … oder, werden'},
  theme:{en:'A quiz night, phones, a bet',hu:'Kvízest, telefonok, egy fogadás'},
  grammar:[{en:'Comparing: als, wie, am besten',hu:'Összehasonlítás: als, wie, am besten'},{en:'je … desto',hu:'je … desto'},{en:'entweder … oder, weder … noch, sowohl … als auch',hu:'entweder … oder, weder … noch, sowohl … als auch'},{en:'werden for the future and for guesses',hu:'werden jövő időre és feltételezésre'}],
  idea:{en:'Quiz night without phones. The team that came last for two years has a plan, a grandmother and one evening to win.',hu:'Kvízest telefon nélkül. A két éve utolsó csapatnak van egy terve, egy nagymamája és egyetlen estéje, hogy nyerjen.'},
  sort:'future / guess; both / one of two / none',conn:['je … desto','entweder … oder','weder … noch','sowohl … als auch','als'],
  vp:['sich verlassen auf','vergleichen mit','sich unterscheiden von','verwechseln mit','hoffen auf','sich verabreden mit','rechnen mit','neigen zu'],covers:['b1g17','b1g18','b1g19','b1v9','b1c9']},
-{id:'ch10',n:10,level:'B1',review:true,title:'Der Brief vom Bahnhof',titles:{en:'The letter from the station',hu:'A levél a pályaudvarról'},
+{id:'ch30',n:30,level:'B1',review:true,title:'Der Brief vom Bahnhof',titles:{en:'The letter from the station',hu:'A levél a pályaudvarról'},
  focus:{en:'Challenge and review of all of B1',hu:'Kihívás és ismétlés: az egész B1'},
  theme:{en:'A letter that arrives fifty years late, and a job advertisement',hu:'Egy ötven évet késő levél és egy álláshirdetés'},
  grammar:[{en:'Review: where the verb goes, with every connector so far',hu:'Ismétlés: az ige helye minden eddigi kötőszóval'},{en:'Review: verbs with a fixed preposition, darauf, worauf',hu:'Ismétlés: vonzatos igék, darauf, worauf'},{en:'Review: relative clauses and adjective endings',hu:'Ismétlés: vonatkozó mellékmondatok és melléknévragozás'},{en:'Review: Konjunktiv II and the passive',hu:'Ismétlés: feltételes mód és szenvedő szerkezet'},{en:'Challenge: a letter that mixes every past tense',hu:'Kihívás: levél minden múlt idővel'}],

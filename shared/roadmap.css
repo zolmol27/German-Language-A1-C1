@@ -1,6 +1,6 @@
 /* ==========================================================================
    The roadmap page: an underground map with three lines, B1 to C1, each with its colour
-   (.lv-b1 to .lv-c1 set --lc; the colours themselves are in workbook.css).
+   (.lv-a1 to .lv-c1 set --lc; the colours themselves are in workbook.css).
    Each station is a chapter. Its ring fills green as the chapter is done;
    a dashed station is planned but not built yet.
    ========================================================================== */
@@ -60,6 +60,10 @@ a.btn.big{min-height:52px;font-size:19px;padding-inline:24px}
 /* what you can do after the level */
 .cando{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 .cando summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.plan summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.plan summary::before{content:'+';width:26px;height:26px;border:2px solid var(--lc);border-radius:50%;display:grid;place-items:center;line-height:1}
+.plan[open] summary::before{content:'–'}
+.plan[open] summary{margin-bottom:10px}
 .cando ul{list-style:none;padding:0;margin:8px 0 0}
 .cando li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;padding:5px 0;border-top:1px solid var(--line)}
 .cando li span{width:20px;height:20px;border:2px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:14px;line-height:1}
@@ -73,7 +77,7 @@ a.btn.big{min-height:52px;font-size:19px;padding-inline:24px}
 
 /* Grammar by level: one card per level, each with its colour */
 .gl,.vw{padding-top:20px;padding-bottom:40px}
-.lv-b1{--lc:var(--b1)}.lv-b2{--lc:var(--b2)}.lv-c1{--lc:var(--c1)}
+.lv-a1{--lc:var(--a1)}.lv-a2{--lc:var(--a2)}.lv-b1{--lc:var(--b1)}.lv-b2{--lc:var(--b2)}.lv-c1{--lc:var(--c1)}
 .jump{display:flex;gap:8px;flex-wrap:wrap}.jump .pill{text-decoration:none;min-width:48px;height:34px;font-size:17px}
 .lvCard{background:var(--sheet);border-radius:3px;padding:clamp(18px,3vw,34px);box-shadow:0 2px 0 var(--shadow);margin-top:22px;border-top:8px solid var(--lc)}
 .lvCard h3{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:24px;margin:0}

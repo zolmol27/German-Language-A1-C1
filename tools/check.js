@@ -1,7 +1,7 @@
 /* ==========================================================================
    Content check for a chapter file. Run it after writing or changing one:
 
-       node tools/check.js chapters/ch02.js        one chapter
+       node tools/check.js chapters/ch22.js        one chapter
        node tools/check.js all                     every chapter in the folder
 
    It checks the data against the rules in shared/prompts.js: completeness in
@@ -30,6 +30,7 @@ global.DE = {};
 for (const f of ['answers.js', 'words_base.js']) (0, eval)(fs.readFileSync(path.join(ROOT, 'shared', f), 'utf8'));
 const { norm, strip, uses, partner } = DE.answers, BASE = DE.BASE;
 const core = w => strip(w.de);
+const PREP = new Set('an auf aus bei durch für gegen in mit nach über um von vor zu zwischen unter'.split(' '));
 const words = s => s.split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)).length;
 const plainText = p => p.replace(/\[([^|\]]+)\|[^\]]*\]/g, '$1');
 const used = (V, word, text) => uses(V.find(v => norm(v.de) === norm(word)) || { de: word }, text);
@@ -38,7 +39,7 @@ const POLITE = /(?!^)(?<![.!?„] )\b(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer)\b/; 
 function checkChapter(file) {
   const C = load(file), problems = [], warn = m => problems.push(m);
   if (!C) return [`${path.basename(file)}: the file does not call Workbook.chapter({...}).`];
-  const plan = ROADMAP.find(r => r.id === C.id);
+  const plan = ROADMAP.find(r => r.id === C.id), LV = LEVELS.find(l => l.id === C.level) || LEVELS[LEVELS.length - 1];
   const both = (v, where) => { if (!v || typeof v !== 'object' || !v.en || !v.hu) warn(`${where}: needs {en, hu}`); };
   const pair = (q, where) => { if (!q.en || !q.hu) warn(`${where}: needs "en" and "hu"`); if (!q.de) warn(`${where}: needs "de"`); };
 
@@ -94,9 +95,9 @@ function checkChapter(file) {
     if (!(/…/.test(w.de) ? uses(w, text) : [core(w), ...(w.forms || [])].some(inStory))) warn(`vocab "${w.de}": not found in the story (use it, or list its story form in "forms")`);
   });
 
-  // Eight verbs with their preposition, each with the case it takes
-  const VP = V.filter(w => w.c);
-  if (VP.length < 8) warn(`vocab: ${VP.length} words with a fixed preposition (needs one group of 8, with the case in "c")`);
+  // The verbs with an extra word: those with a preposition need the case it takes
+  const VP = V.filter(w => w.c), needsCase = plan && !C.review ? plan.vp.filter(x => PREP.has(x.split(' ').pop())).length : 0;
+  if (VP.length < needsCase) warn(`vocab: ${VP.length} words with a fixed preposition (the plan has ${needsCase}; give the case in "c")`);
   VP.forEach(w => {
     if (!/^(Akk|Dat)$/.test(w.c)) warn(`vocab "${w.de}": "c" must be "Akk" or "Dat"`);
     const p = norm(w.de).split(' ').pop();
@@ -106,7 +107,9 @@ function checkChapter(file) {
   V.forEach(w => { if (/^[A-ZÄÖÜ]/.test(w.de) && !/^to /.test(w.en)) warn(`vocab "${w.de}": a noun needs its article`); });
 
   /* 4. Recycling and new words, compared with earlier chapters in the folder */
-  const earlier = chapterFiles().map(load).filter(e => e && e.n < C.n);
+  // (only from the level where a learner may have started: A1 or B1, see levels.js)
+  const start = Math.max(1, ...LEVELS.filter(l => l.start && l.chapters[0] <= C.n).map(l => l.chapters[0]));
+  const earlier = chapterFiles().map(load).filter(e => e && e.n < C.n && e.n >= start), planned = new Set(plan ? plan.vp.map(norm) : []);
   const old = new Map();   // word → chapter
   earlier.forEach(e => e.vocab.flatMap(g => g.words).forEach(w => old.set(norm(w.de), e.n)));
   if (earlier.length) {
@@ -116,7 +119,7 @@ function checkChapter(file) {
     if (C.review) {
       const fromBefore = V.filter(w => old.has(norm(w.de))).length;
       if (fromBefore < 30) warn(`review chapter: only ${fromBefore} of the 40 words come from earlier chapters (needs 30 or more)`);
-    } else V.forEach(w => { if (old.has(norm(w.de))) warn(`vocab "${w.de}" was already taught in chapter ${old.get(norm(w.de))}; choose a new word`); });
+    } else V.forEach(w => { if (old.has(norm(w.de)) && !planned.has(norm(w.de))) warn(`vocab "${w.de}" was already taught in chapter ${old.get(norm(w.de))}; choose a new word`); });
   }
 
   /* 5. Grammar cards: rule, table, examples, drill, and each rule used in the story */
@@ -168,7 +171,7 @@ function checkChapter(file) {
   if (!(K.steps || []).length || K.steps.length < 3 || K.steps.length > 5) warn('talk: needs 3 to 5 steps');
   (K.steps || []).forEach((x, i) => { both(x.name, `talk step ${i + 1}`); if (!(x.say || []).length || x.say.length > 4) warn(`talk step ${i + 1}: needs 1 to 4 phrases`); });
   if ((K.words || []).length < 6 || K.words.length > 12) warn('talk: needs 6 to 12 key words');
-  const nm = words(K.model || ''); if (nm < 90 || nm > 200) warn(`talk: the example answer has ${nm} words (use 90 to 200)`);
+  const nm = words(K.model || ''); [talkMin, talkMax] = LV.talk; if (nm < talkMin || nm > talkMax) warn(`talk: the example answer has ${nm} words (use ${talkMin} to ${talkMax})`);
   (C.fromStory || []).forEach((q, i) => { if (!T.includes(' ' + norm(q.de) + ' ')) warn(`fromStory ${i + 1}: "${q.de}" is not word for word in the story`); });
   if (C.review) (C.translate || []).forEach((q, i) => { if (words(q.de) < 6) warn(`translate ${i + 1}: challenge sentences need 6 words or more`); });
   // the same German sentence twice across exercises
@@ -243,7 +246,7 @@ function checkChapter(file) {
   (C.write || []).forEach((w, i) => {
     both(w.task, `write ${i + 1} task`);
     if (w.words.length !== 6) warn(`write ${i + 1}: needs 6 words`);
-    const n = words(w.model || ''), min = C.review ? 70 : 45, max = C.review ? 110 : 80;
+    const n = words(w.model || ''), min = LV.write[0] + (C.review ? 25 : 0), max = LV.write[1] + (C.review ? 30 : 0);
     if (n < min || n > max) warn(`write ${i + 1}: the example has ${n} words (use ${min} to ${max})`);
     w.words.forEach(x => { if (!V.some(v => norm(v.de) === norm(x))) warn(`write ${i + 1}: "${x}" is not in vocab`); else if (!used(V, x, w.model)) warn(`write ${i + 1}: the example does not use "${x}"`); });
   });

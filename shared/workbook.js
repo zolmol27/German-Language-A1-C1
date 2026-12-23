@@ -582,7 +582,8 @@ let CW = null, cur = null;
 function makeCW(seed) {
   const list = shuffle(V.map(w => ({ w: bare(core(w)).toUpperCase(), clue: L === 'hu' && w.hu || w.en.replace(/^the /, ''), de: core(w) })).filter(x => /^[A-Z]{3,11}$/.test(x.w)), seed);
   let best = null;
-  for (let tries = 0; tries < 40; tries++) {
+  // Forty tries, and more while the words (long ones, in C1) don't fit together well
+  for (let tries = 0; tries < 40 || best.length < 12 && tries < 300; tries++) {
     const r = shuffle(list, seed * 100 + tries).slice(0, 22).sort((a, b) => b.w.length - a.w.length), grid = {}, put = [], N = 13;
     const at = (x, y) => grid[x + ',' + y];
     // How many letters a word would share with the grid at x,y (or -1 if it doesn't fit)

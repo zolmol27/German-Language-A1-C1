@@ -1,7 +1,7 @@
 /* ==========================================================================
    The roadmap page (index.html).
 
-   1. Draws the plan as three underground lines, B1 to C1 (levels.js, plan_*.js).
+   1. Draws the plan as five underground lines, A1 to C1 (levels.js, plan_*.js).
    2. Finds out which chapters exist: it loads chapters/chNN.js for every
       planned chapter. A file that loads is a built chapter; one that fails
       simply isn't there yet. This works offline and on a web host.
@@ -18,11 +18,11 @@
 const {$,$$,esc,store:LS}=DE;
 const typo=s=>String(s).replace(/'/g,'’');
 let L=LS.get('lang')==='hu'?'hu':'en';
-const HU={'German from B1 to C1 for people who understand a lot and now want to say it. Thirty stories about Nora, each with its connectors, its verbs and something to say out loud. From B2 on it is about work, projects and interviews.':'Német B1-től C1-ig azoknak, akik sokat értenek, és most már beszélni is szeretnének. Harminc történet Noráról, mindegyikhez kötőszók, igék és valami, amit hangosan kell elmondani. B2-től a munkáról, a projektekről és az interjúkról szól.',
+const HU={'German from A1 to C1, to say it and not only to understand it. Fifty short stories, each with its connectors, its verbs and something to say out loud. From B2 on it is about work, projects and interviews.':'Német A1-től C1-ig, hogy ne csak értsd, hanem mondd is. Ötven rövid történet, mindegyikben kötőszók, vonzatos igék és valami, amit hangosan kell elmondani. A B2-től a munkáról, projektekről és állásinterjúkról szól.',
 '“Out with the language!” is what Germans say when it’s time to spit it out.':'„Ki a nyelvvel!” Így mondják a németek, amikor ideje kibökni valamit.',
 'Speaking training':'Beszédtréning','Ten minutes a day: see a sentence, say it in German before the clock runs out. Verbs with their prepositions, connectors, interview questions.':'Napi tíz perc: látsz egy mondatot, és kimondod németül, mielőtt lejár az idő. Vonzatos igék, kötőszók, interjúkérdések.',
 'Start training':'Tréning indítása','{n} cards are waiting today':'Ma {n} kártya vár','Connectors':'Kötőszók','Verbs with their preposition':'Igék a vonzatukkal',
-'Translations in':'Fordítás nyelve','Continue with chapter {n}':'Folytatás: {n}. fejezet','Start with chapter 1':'Kezdés: 1. fejezet',
+'Translations in':'Fordítás nyelve','Continue with chapter {n}':'Folytatás: {n}. fejezet','Start with chapter {n}':'Kezdés: {n}. fejezet','Verbs with an extra word':'Igék kiegészítő szóval','Planned: {n} chapters':'Tervben: {n} fejezet',
 'chapters ready':'fejezet kész','done in the ready chapters':'megoldva a kész fejezetekben',
 'Line {l}':'{l}-es vonal','{name}: chapters {a} to {b}':'{name}: {a}–{b}. fejezet','Levels':'Szintek','Challenge':'Kihívás',
 'What you can do after {l}':'Amit az {l} után tudsz','Ticked when the chapters that teach it are finished.':'Kipipálva, ha az ezt tanító fejezeteket befejezted.','Chapter':'Fejezet',
@@ -36,7 +36,7 @@ const HU={'German from B1 to C1 for people who understand a lot and now want to 
 'Start a new Claude chat, paste the prompt and attach this whole folder as a zip.':'Indíts új Claude-csevegést, illeszd be a promptot, és csatold az egész mappát zipként.',
 'Put the two files you get back (chNN.js and chNN.html) into the chapters folder. This page finds them by itself.':'A kapott két fájlt (chNN.js és chNN.html) tedd a chapters mappába. Ez az oldal magától megtalálja őket.',
 'Story':'Történet','Words':'Szavak','Games':'Játékok','Gaps':'Pótlás','Build':'Építés','Translate':'Fordítás','Crossword':'Rejtvény','Write':'Írás','Connect':'Kötőszók','Talk':'Beszéd','Listening':'Hallás',
-'Roadmap':'Útiterv','Grammar B1–C1':'Nyelvtan B1–C1','Vocabulary':'Szókincs','Microphone test':'Mikrofonteszt','Views':'Nézetek',
+'Roadmap':'Útiterv','Grammar A1–C1':'Nyelvtan A1–C1','Vocabulary':'Szókincs','Microphone test':'Mikrofonteszt','Views':'Nézetek',
 'Grammar by level':'Nyelvtan szintenként','What each level adds. The chapter numbers open the chapter that teaches each point; grey ones are planned.':'Mit adnak hozzá az egyes szintek. A fejezetszámok megnyitják azt a fejezetet, amely az adott pontot tanítja; a szürkék még csak tervben vannak.',
 'chapter {n}':'{n}. fejezet','not built yet':'még nincs kész',
 'All the words':'Az összes szó','The 40 words of every built chapter, by chapter. Tap a German word to hear it.':'Minden kész fejezet 40 szava, fejezetenként. Koppints egy német szóra, és meghallod.',
@@ -51,7 +51,7 @@ const X=v=>v==null?'':typeof v==='string'?v:(L==='hu'&&v.hu||v.en||'');
 const TABS=[['story','Story'],['grammar','Grammar'],['words','Words'],['games','Games'],['gaps','Gaps'],['build','Build'],['connect','Connect'],['translate','Translate'],['talk','Talk'],['listen','Listening'],['crossword','Crossword'],['write','Write']];
 const REPO='https://github.com/zolmol27/German-Language-A1-C1';
 const R=window.ROADMAP,built={},open=new Set(),asked=new Set(),wish={};
-const VIEWS=[['map','Roadmap'],['grammar','Grammar B1–C1'],['words','Vocabulary'],['speech','Microphone test']];
+const VIEWS=[['map','Roadmap'],['grammar','Grammar A1–C1'],['words','Vocabulary'],['speech','Microphone test']];
 let view=VIEWS.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'map',query='';
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,"'");
 
@@ -75,7 +75,7 @@ function station(c){
     <p class="idea">${esc(X(c.idea))}</p>
     <h4>${t('Grammar')}</h4><ul>${c.grammar.map(g=>`<li>${esc(X(g))}</li>`).join('')}</ul>
     <h4>${t('Connectors')}</h4><p class="tags" lang="de">${c.conn.map(x=>`<span>${esc(x)}</span>`).join('')}</p>
-    <h4>${t('Verbs with their preposition')}</h4><p class="tags" lang="de">${c.vp.map(x=>`<span>${esc(x)}</span>`).join('')}</p>
+    <h4>${t(c.level[0]==='A'?'Verbs with an extra word':'Verbs with their preposition')}</h4><p class="tags" lang="de">${c.vp.map(x=>`<span>${esc(x)}</span>`).join('')}</p>
     <h4>${t('Theme')}</h4><p>${esc(X(c.theme))}</p>
     ${b&&s?`<h4>${t('Your progress')}</h4><div class="bars">${TABS.map(([k,n])=>{const[a,z]=(s.tabs||{})[k]||[0,0];return`<div><span>${t(n)}</span><i style="--w:${z?a/z*100:0}%"></i><em>${a}/${z}</em></div>`}).join('')}</div>`:''}
     <div class="btns">${b?`<a class="btn" href="chapters/${c.id}.html">${t('Open chapter {n}',{n:c.n})}</a>`:''}<button type="button" class="${b?'alt':''}" data-ask="${c.id}" aria-expanded="${asked.has(c.id)}">${t(b?'Make the prompt to rebuild it':'Make the prompt to build it')}</button></div>
@@ -104,10 +104,10 @@ function draw(){
   const last=R.find(c=>c.id===LS.get('last')&&built[c.id])||ready.find(c=>pct(c)<100)||ready[0];
   $('#app').innerHTML=`
 <header class="hero"><div class="wrap"><div class="top">
-  <div><h1 lang="de">Raus mit der Sprache!</h1><p class="sub">${t('German from B1 to C1 for people who understand a lot and now want to say it. Thirty stories about Nora, each with its connectors, its verbs and something to say out loud. From B2 on it is about work, projects and interviews.')}</p><p class="idiom">${t('“Out with the language!” is what Germans say when it’s time to spit it out.')}</p></div>
+  <div><h1 lang="de">Raus mit der Sprache!</h1><p class="sub">${t('German from A1 to C1, to say it and not only to understand it. Fifty short stories, each with its connectors, its verbs and something to say out loud. From B2 on it is about work, projects and interviews.')}</p><p class="idiom">${t('“Out with the language!” is what Germans say when it’s time to spit it out.')}</p></div>
   <div class="acts2"><div class="langs" role="group" aria-label="${t('Translations in')}"><button type="button" data-lang="en" lang="en" aria-pressed="${L==='en'}">English</button><button type="button" data-lang="hu" lang="hu" aria-pressed="${L==='hu'}">Magyar</button></div></div></div>
   <div class="stats"><p><b>${ready.length}/${R.length}</b> ${t('chapters ready')}</p><p><b>${done}%</b> ${t('done in the ready chapters')}</p>
-  ${last?`<a class="btn big" href="chapters/${last.id}.html">${t(pct(last)?'Continue with chapter {n}':'Start with chapter 1',{n:last.n})}</a>`:''}</div>
+  ${last?`<a class="btn big" href="chapters/${last.id}.html">${t(pct(last)?'Continue with chapter {n}':'Start with chapter {n}',{n:last.n})}</a>`:''}</div>
   <a class="drillCard" href="training.html"><span><b>${t('Speaking training')}</b><span>${t('Ten minutes a day: see a sentence, say it in German before the clock runs out. Verbs with their prepositions, connectors, interview questions.')}</span>${waiting()?`<em>${t('{n} cards are waiting today',{n:waiting()})}</em>`:''}</span><span class="btn">${t('Start training')}</span></a></div></header>
 <nav class="wrap views" role="tablist" aria-label="${t('Views')}">${VIEWS.map(([k,n])=>`<button type="button" role="tab" data-view="${k}" aria-selected="${view===k}">${t(n)}</button>`).join('')}</nav>
 ${view==='grammar'?grammarView():view==='words'?wordsView():view==='speech'?`<main class="wrap"><div class="sheet sc" id="speechCheck"></div></main><footer class="wrap how">${about()}</footer>`:`<nav class="wrap jump" aria-label="${t('Levels')}">${LEVELS.map(({id})=>`<a href="#line-${id}" class="pill lv-${id.toLowerCase()}">${id}</a>`).join('')}</nav>
@@ -118,9 +118,10 @@ ${view==='grammar'?grammarView():view==='words'?wordsView():view==='speech'?`<ma
 /** Cards of the speaking training that are due today (saved by shared/training.js). */
 function waiting(){const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);return Object.values((LS.get('train')||{}).cards||{}).filter(c=>c.d<=d).length}
 
-/** One line: a level with its ten stations. */
-function line({id,name,chapters:[a,b]}){
-  return`<section class="lineCard lv-${id.toLowerCase()}" id="line-${id}"><h2><span class="pill">${id}</span>${t('Line {l}',{l:id})}</h2><p class="lead">${t('{name}: chapters {a} to {b}',{name:X(name),a,b})}</p><ol class="stations">${R.filter(c=>c.level===id).map(station).join('')}</ol>${cando(id)}</section>`}
+/** One line: a level with its ten stations. While no chapter of it is ready, the plan is folded up. */
+const unfolded=new Set();
+function line({id,name,about,chapters:[a,b]}){const mine=R.filter(c=>c.level===id),ready=mine.some(c=>built[c.id]),list=`<ol class="stations">${mine.map(station).join('')}</ol>`;
+  return`<section class="lineCard lv-${id.toLowerCase()}" id="line-${id}"><h2><span class="pill">${id}</span>${t('Line {l}',{l:id})}</h2><p class="lead">${t('{name}: chapters {a} to {b}',{name:X(name),a,b})}. ${esc(X(about))}</p>${ready?list:`<details class="plan" data-plan="${id}" ${unfolded.has(id)?'open':''}><summary>${t('Planned: {n} chapters',{n:mine.length})}</summary>${list}</details>`}${cando(id)}</section>`}
 
 /* ---------- Version and problem log ---------- */
 function about(){const n=DE.log.all().length;
@@ -183,6 +184,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='wq'){query=e.target.value;filter();return}const f=e.target.dataset.f,form=e.target.closest('[data-pg]');if(!f||!form)return;const id=form.dataset.pg,w=wish[id];
   w[f]=f==='review'?e.target.checked:e.target.value;$('#out-'+id).value=Prompts.chapter(R.find(c=>c.id===id).n,w,built)});
 function redraw(id){const li=$(`[data-st="${id}"]`).closest('li'),c=R.find(x=>x.id===id);li.outerHTML=station(c)}
+// Remembers which plans are open when the page is drawn again
+document.addEventListener('toggle',e=>{const id=e.target.dataset&&e.target.dataset.plan;if(id)e.target.open?unfolded.add(id):unfolded.delete(id)},true);
 // A link or the back button can change the view
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h)&&h!==view){view=h;draw()}});
 // Coming back from a chapter: show its new progress
