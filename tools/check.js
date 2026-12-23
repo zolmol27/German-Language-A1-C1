@@ -103,7 +103,7 @@ function checkChapter(file) {
     if (!partner(p).some(x => T.includes(' ' + norm(x) + ' '))) warn(`vocab "${w.de}": the story never uses "${p}"`);
   });
   if (plan && !C.review) plan.vp.forEach(x => { if (!V.some(w => norm(w.de) === norm(x))) warn(`vocab: the plan's verb "${x}" is missing`); });
-  V.forEach(w => { if (/^[A-ZÄÖÜ]/.test(w.de)) warn(`vocab "${w.de}": a noun needs its article`); });
+  V.forEach(w => { if (/^[A-ZÄÖÜ]/.test(w.de) && !/^to /.test(w.en)) warn(`vocab "${w.de}": a noun needs its article`); });
 
   /* 4. Recycling and new words, compared with earlier chapters in the folder */
   const earlier = chapterFiles().map(load).filter(e => e && e.n < C.n);

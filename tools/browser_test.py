@@ -15,14 +15,20 @@ What it checks, for each chapter:
   3. Printed, each story page fills most of an A4 sheet and doesn't overflow.
   4. Every tab can be finished with the right answers, and reaches full marks:
      grammar, words, games (sort, memory, dialogue, spot, true/false), gaps,
-     build, translate, crossword, write.
+     build, connect, translate, talk, listening, crossword, write.
   5. A wrong answer gets a helpful message, not a crash.
   6. In Hungarian, every exercise prompt and tab label is Hungarian.
   7. On a phone-sized screen no tab is wider than the screen.
   8. Speaking works for several sentences in a row with an iPad-like
      recogniser that never reports when it has stopped.
-  9. The answer checker's rules (accents, variants, sound-alikes) hold.
- 10. The roadmap page finds the chapter and shows its progress.
+  9. The roadmap page finds the chapter and shows its progress.
+
+    python3 tools/browser_test.py training      only the speaking training
+
+The training page (training.html) is played as well: a round of cards with the
+keyboard and with the microphone, the drills, the connectors, a talk, the lists
+in both languages, and the sentences of a chapter that has been started.
+The answer checker has its own test: node tools/unit_test.js
 """
 import asyncio, json, os, re, sys, glob, shutil
 
@@ -39,8 +45,8 @@ class SR{start(){if(alive&&alive!==this)throw new DOMException('busy','InvalidSt
   setTimeout(()=>this.onresult&&this.onresult({results:LIST([R(said,false)])}),160)},30)}
  stop(){SRlog.push('stop')} abort(){SRlog.push('abort');if(alive===this)alive=null}}
 window.SpeechRecognition=window.webkitSpeechRecognition=SR;
-// Text to speech with two French voices; each utterance "plays" for 15 ms. SPOKEN logs what was said.
-window.SPOKEN=[];const V=[{name:'Amélie',lang:'fr-DE'},{name:'Thomas',lang:'fr-DE'}];let q=[],busy=false;
+// Text to speech with two German voices; each utterance "plays" for 15 ms. SPOKEN logs what was said.
+window.SPOKEN=[];const V=[{name:'Anna',lang:'de-DE'},{name:'Markus',lang:'de-DE'}];let q=[],busy=false;
 const next=()=>{const u=q.shift();if(!u){busy=false;return}busy=true;SPOKEN.push({text:u.text,voice:u.voice&&u.voice.name,pitch:u.pitch});
   u.onstart&&u.onstart();setTimeout(()=>{u.onend&&u.onend();next()},15)};
 window.SpeechSynthesisUtterance=class{constructor(t){this.text=t;this.pitch=1;this.rate=1}};
@@ -103,7 +109,7 @@ async def play(pg, S, r, cid=''):
     await pg.click('[data-mode=test]')
     V = [w for g in S['vocab'] for w in g['words']]
     for i, w in enumerate(V):
-        await pg.fill(f'#words-{i}', w['fr'])
+        await pg.fill(f'#words-{i}', w['de'])
         await pg.press(f'#words-{i}', 'Enter')
     await full('words')
 
@@ -123,8 +129,8 @@ async def play(pg, S, r, cid=''):
         for j, line in enumerate(d['lines']):
             await pg.click(f'.dlg[data-d="{i}"] [data-line="{j}"]')
     for i, q in enumerate(S['spot']):
-        ws = re.sub(r' ([?!:;»])', '\u00a0\\1', q['fr']).split(' ')
-        bad = [j for j, x in enumerate(ws) if re.sub(r"[.,!?;:«»]", '', x).strip().lower() == re.sub(r"[.,!?;:«»]", '', q['bad']).strip().lower()][0]
+        ws, clean = q['de'].split(' '), lambda x: re.sub(r'[.,!?;:„“]', '', x).strip().lower()
+        bad = [j for j, x in enumerate(ws) if clean(x) == clean(q['bad'])][0]
         await pg.click(f'[data-sp="{i}"][data-j="{bad}"]')
     for i, q in enumerate(S['truefalse']):
         await pg.click(f'[data-tf="{i}"][data-v="{str(q["ok"]).lower()}"]')
@@ -141,11 +147,37 @@ async def play(pg, S, r, cid=''):
     # build: tap the tiles in sentence order
     await pg.click('#t-build')
     for i, q in enumerate(S['build']):
-        n = len(re.sub(r'[.,!?;:«»]', '', q['fr']).split())
+        n = len(re.sub(r'[.,!?;:„“]', '', q['de']).split())
         for _ in range(n):
             left = await pg.eval_on_selector_all(f'[data-b="{i}"] .tiles:not(.put) button', 'b=>b.map(x=>+x.dataset.t)')
             await pg.click(f'[data-b="{i}"] .tiles:not(.put) [data-t="{min(left)}"]')
     await full('build')
+
+    # connect: pick the connector (one wrong first), then join the sentences
+    await pg.click('#t-connect')
+    for i, q in enumerate(S['choose']):
+        await pg.click(f'[data-ch="{i}"][data-o="{q["a"]}"]')
+    for i, q in enumerate(S['connect']):
+        await pg.fill(f'#connect-{i}', q['de']); await pg.press(f'#connect-{i}', 'Enter')
+    await pg.screenshot(path=os.path.join(OUT, f'{cid}-connect.png'), full_page=True)
+    await full('connect')
+
+    # talk: three rounds; the test lowers the 15 seconds a round needs to count
+    await pg.click('#t-talk')
+    await pg.screenshot(path=os.path.join(OUT, f'{cid}-talk.png'), full_page=True)
+    await pg.evaluate('DE.talk.LIMITS.count=1')
+    r.ok(await pg.locator('.phrase').count() == sum(len(x['say']) for x in S['talk']['steps']), 'talk: round 1 does not show every phrase')
+    await pg.evaluate(f'SAY.push({json.dumps(S["talk"]["model"])})')
+    await pg.click('[data-go]'); await pg.wait_for_timeout(700)
+    r.ok(await pg.locator('.phrase.y').count() > 0, 'talk: no phrase turns green although it was said')
+    await pg.click('[data-go]'); await pg.wait_for_selector('.after', timeout=6000)
+    r.ok('words per minute' in await pg.inner_text('.after'), 'talk: no speed is shown after the round')
+    await pg.check('[name=talkmode][value=clock]')
+    for i in range(2):
+        await pg.click('[data-go]'); await pg.wait_for_timeout(300)
+        r.ok(await pg.locator('.help .phrase').count() == (len(S['talk']['words']) if i == 0 else 0), f'talk: round {i + 2} shows the wrong help')
+        await pg.click('[data-go]'); await pg.wait_for_timeout(300)
+    await full('talk')
 
     # translate: type all but three; speak three in a row with the iPad-like recogniser
     await pg.click('#t-translate')
@@ -153,12 +185,16 @@ async def play(pg, S, r, cid=''):
     for k in ['translate', 'fromStory']:
         for i, q in enumerate(S[k]):
             if (k, i) in spoken: continue
-            await pg.fill(f'#{k}-{i}', q['fr']); await pg.press(f'#{k}-{i}', 'Enter')
-    texts = [re.sub(r"[.!?]", '', S[k][i]['fr']).replace("'", "'").strip() for k, i in spoken]
+            await pg.fill(f'#{k}-{i}', q['de']); await pg.press(f'#{k}-{i}', 'Enter')
+    texts = [re.sub(r"[.!?]", '', S[k][i]['de']).replace("'", "'").strip() for k, i in spoken]
     await pg.evaluate(f'SAY.push(...{json.dumps(texts)})')
     for k, i in spoken:
         await pg.click(f'[data-mic="{k}-{i}"]')
-        await pg.wait_for_timeout(3500)
+        try:   # as soon as it is accepted; a recogniser that never ends takes about three seconds
+            await pg.wait_for_function(f"document.querySelector('[data-row=\"{k}-{i}\"]').className==='ok'", timeout=4500)
+            await pg.wait_for_function('!Workbook._test.state().rec', timeout=4500)
+        except Exception:
+            pass
         cls = await pg.get_attribute(f'[data-row="{k}-{i}"]', 'class')
         r.ok(cls == 'ok', f'speaking {k} {i + 1}: not accepted (heard "{await pg.input_value(f"#{k}-{i}")}")')
     await full('translate')
@@ -187,7 +223,7 @@ async def play(pg, S, r, cid=''):
                 await pg.click(f'[data-lq="{i}-{j}"][data-o="{q["a"]}"]')
             r.ok(await pg.locator(f'.doc[data-doc="{i}"] details:not([hidden])').count() == 1, f'listening {i + 1}: the transcript does not open after answering')
         for i, q in enumerate(S.get('dictation', [])):
-            await pg.fill(f'#dictation-{i}', q['fr']); await pg.press(f'#dictation-{i}', 'Enter')
+            await pg.fill(f'#dictation-{i}', q['de']); await pg.press(f'#dictation-{i}', 'Enter')
         await pg.screenshot(path=os.path.join(OUT, f'{cid}-listen.png'), full_page=True)
         await full('listen')
 
@@ -242,23 +278,6 @@ async def test_chapter(p, chrome, cid):
     await pg.emulate_media(media='screen')
     await pg.set_viewport_size({'width': 1280, 'height': 900})
 
-    # 9. answer-checker rules
-    unit = await pg.evaluate("""(()=>{const T=Workbook._test;const q={fr:"J'ai froid et faim.",ok:['On a [froid/faim]']};return [
-      T.check("j'ai froid et faim",q).s==='ok', T.check("J’ai froid et faim !",q).s==='ok', T.check('on a faim',q).s==='ok',
-      T.check('jai froid et faim',q).s!=='ok', T.check('fatigue',{fr:'fatigué'}).s==='accent',
-      T.expand('a [b/c] (d)').length===4, T.sound('fatiguée')===T.sound('fatigués'), T.sound('il y a 4 étages')===T.sound('il y a quatre étages')]})()""")
-    r.ok(all(unit), f'answer checker rules: {unit}')
-
-    # 9b. write-tab word matching: phrases, elisions, verb stems, reflexive verbs
-    words = await pg.evaluate("""(()=>{const M=Workbook._test.match, v=(fr,en,forms)=>({fr,en,forms});return [
-      M(v("d'abord",'first'),"d'abord",'D’abord, je mange.'), !M(v("d'abord",'first'),"d'abord",'Je mange abord.'),
-      M(v('se lever','to get up'),'se lever','Je me lève tôt.'), M(v("s'habiller",'to get dressed'),"s'habiller",'Nous nous habillons.'),
-      M(v('se brosser les dents','to brush your teeth'),'se brosser les dents','Je me brosse les dents.'),
-      M(v('tourner','to turn'),'tourner','Tournez à gauche.'), M(v("à l'heure",'on time'),"à l'heure","Il est à l'heure."),
-      M(v('la fleur','the flower'),'la fleur','Des fleurs rouges.'), !M(v('être','to be'),'être','Toi et moi.'),
-      M(v('aller','to go',['vais']),'aller','Je vais au marché.'), M(v('il y a','there is'),'il y a','Il y a un chat.')]})()""")
-    r.ok(all(words), f'write-tab word matching: {words}')
-
     # 4–5. play every tab
     await play(pg, S, r, cid)
     await pg.click('#t-games'); await pg.screenshot(path=os.path.join(OUT, f'{cid}-games.png'), full_page=True)
@@ -267,7 +286,7 @@ async def test_chapter(p, chrome, cid):
     await pg.click('[data-lang=hu]'); await pg.wait_for_timeout(150)
     labels = await pg.evaluate("[...document.querySelectorAll('#rope span')].map(s=>s.textContent)")
     r.ok(labels[0] == 'Történet' and labels[-1] == 'Írás', f'Hungarian tab labels: {labels}')
-    en_left = await pg.evaluate("""(()=>{const S=Workbook._test.state().S;const items=[...S.drills,...S.pairs,...S.gaps,...S.build,...S.translate,...S.fromStory];
+    en_left = await pg.evaluate("""(()=>{const S=Workbook._test.state().S;const items=[...S.drills,...S.pairs,...S.gaps,...S.build,...S.choose,...S.connect,...S.translate,...S.fromStory];
       const shown=[...document.querySelectorAll('.en')].map(e=>e.textContent);return items.filter(q=>!q.hu).map(q=>q.en)})()""")
     r.ok(not en_left, f'items without Hungarian: {en_left[:5]}')
     await pg.click('#t-grammar'); await pg.screenshot(path=os.path.join(OUT, f'{cid}-grammar-hu.png'), full_page=False)
@@ -283,14 +302,14 @@ async def test_chapter(p, chrome, cid):
     await pg.goto(URL + f'chapters/{cid}.html'); await pg.wait_for_timeout(500)
     await pg.tap('.w.k >> nth=2'); await pg.wait_for_timeout(80)
     r.ok(await pg.is_visible('#tip'), 'tapping a word on a phone shows its translation')
-    for k in ['story', 'grammar', 'words', 'games', 'gaps', 'build', 'translate'] + (['listen'] if S.get('listening') else []) + ['crossword', 'write']:
+    for k in ['story', 'grammar', 'words', 'games', 'gaps', 'build', 'connect', 'translate', 'talk'] + (['listen'] if S.get('listening') else []) + ['crossword', 'write']:
         await pg.evaluate(f"location.hash='{k}'"); await pg.wait_for_timeout(80)
         over = await pg.evaluate('document.documentElement.scrollWidth-innerWidth')
         r.ok(over <= 0, f'phone: the {k} tab is {over}px wider than the screen')
     await pg.screenshot(path=os.path.join(OUT, f'{cid}-phone.png'))
     await ctx.close()
 
-    # 10. the roadmap finds it
+    # 9. the roadmap finds it
     ctx = await browser.new_context(viewport={'width': 1280, 'height': 900})
     pg = await ctx.new_page()
     await pg.goto(URL + 'index.html'); await pg.wait_for_timeout(900)
@@ -298,22 +317,25 @@ async def test_chapter(p, chrome, cid):
     if cid == 'ch01':   # the roadmap's other views, checked once
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        r.ok(await pg.locator('.lineCard').count() == 5 and await pg.locator('.st').count() == 50, 'roadmap: not five lines with 50 chapters')
-        r.ok(await pg.evaluate("Prompts.chapter(47,{},{}).includes('DALF C1')"), 'roadmap: the prompt for a C1 chapter does not name its exam')
+        r.ok(await pg.locator('.lineCard').count() == 3 and await pg.locator('.st').count() == 30, 'roadmap: not three lines with 30 chapters')
+        r.ok(await pg.evaluate("Prompts.chapter(27,{},{}).includes(LEVELS[2].exam)"), 'roadmap: the prompt for a C1 chapter does not name its exam')
+        r.ok(await pg.locator('a[href="training.html"]').count() == 1, 'roadmap: no link to the speaking training')
         await pg.evaluate("DE.log('test',{note:'<b>'})"); await pg.reload(); await pg.wait_for_timeout(900)
         await pg.click('.logbox summary')
         r.ok('"note":"<b>"' in await pg.inner_text('.logbox pre'), 'problem log: the event is not shown')
         await pg.click('[data-log=clear]')
         r.ok(await pg.locator('.logbox pre').count() == 0, 'problem log: not cleared')
         await pg.click('[data-view=grammar]'); await pg.wait_for_timeout(200)
-        r.ok(await pg.locator('.lvCard').count() == 5, 'grammar view: not five levels (A1 to C1)')
-        r.ok(await pg.locator('.lvCard a.chch').count() > 10, 'grammar view: chapter links missing')
+        r.ok(await pg.locator('.lvCard').count() == 3, 'grammar view: not three levels (B1 to C1)')
+        r.ok(await pg.locator('.lvCard a.chch').count() > 3, 'grammar view: chapter links missing')
+        await pg.screenshot(path=os.path.join(OUT, 'roadmap-grammar.png'))
         await pg.click('[data-view=words]'); await pg.wait_for_timeout(200)
         n = int(await pg.inner_text('.wc p:first-child b'))
-        r.ok(n >= 400, f'vocabulary view: only {n} words counted')
-        await pg.fill('#wq', 'gateau'); await pg.wait_for_timeout(100)
+        built = len(glob.glob(os.path.join(ROOT, 'chapters', 'ch[0-9][0-9].js')))
+        r.ok(n >= 40 * built, f'vocabulary view: only {n} words counted')
+        await pg.fill('#wq', 'schlussel' if built > 1 else 'verspatung'); await pg.wait_for_timeout(100)
         shown = await pg.locator('.wl li:not([hidden])').count()
-        r.ok(1 <= shown <= 3, f'vocabulary search "gateau" shows {shown} words')
+        r.ok(1 <= shown <= 3, f'vocabulary search without the dots shows {shown} words')
         await pg.screenshot(path=os.path.join(OUT, 'roadmap-words.png'))
         await pg.click('[data-view=speech]'); await pg.wait_for_timeout(200)
         r.ok(await pg.locator('.chkStep').count() == 4, 'microphone test: not four steps')
@@ -323,13 +345,121 @@ async def test_chapter(p, chrome, cid):
     return r
 
 
+async def test_training(p, chrome):
+    """The speaking training: every view, a round of cards, the drills and a talk."""
+    r = Report('training')
+    browser = await p.chromium.launch(executable_path=chrome, args=['--no-sandbox']) if chrome else await p.chromium.launch()
+    ctx = await browser.new_context(viewport={'width': 1280, 'height': 900})
+    await ctx.add_init_script(IPAD)
+    pg = await ctx.new_page(); errors = []
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    shot = lambda name, **k: pg.screenshot(path=os.path.join(OUT, f'training-{name}.png'), **k)
+    state = lambda js: pg.evaluate(f'(()=>{{const {{S,D,T}}=DE.training._test.state();return {js}}})()')
+    await pg.goto(URL + 'training.html'); await pg.wait_for_timeout(300); await shot('today')
+
+    # a round with the keyboard: one card not known (it comes back), one slowly, the others fluent
+    await pg.uncheck('[data-flag=read]'); await pg.click('[data-start]'); await shot('front')
+    first = await state('S.card.id')
+    r.ok(await pg.locator('.bigSay').count() == 0, 'cards: the answer shows before the card is turned')
+    await pg.keyboard.press('Space'); await pg.keyboard.press('1')
+    await pg.keyboard.press('Space'); await shot('back'); await pg.keyboard.press('2')
+    back = False
+    for _ in range(12):
+        if await state('S.done'): break
+        back = back or await state('S.card.id') == first
+        await pg.keyboard.press('Space'); await pg.keyboard.press('3')
+    r.ok(back, 'cards: a card that was not known does not come back in the same round')
+    r.ok(await state('S.done') and await state('S.results.length') == 10, 'cards: the round does not end after ten cards')
+    r.ok(await state('Object.keys(T.cards).length') == 10, 'cards: ten cards were not saved')
+    boxes = await state(f'[T.cards[{json.dumps(first)}].b, Object.values(T.cards).filter(c=>c.b===2).length]')
+    r.ok(boxes == [1, 8], f'cards: wrong boxes after the round: {boxes}')
+    await shot('done')
+    await pg.click('[data-faster]'); r.ok(await state('S.sec') == 7, 'cards: "Same cards, faster" is not faster'); await pg.click('[data-stop]')
+
+    # time runs out: the card turns by itself and "fluent" is off
+    await state('(T.set.sec=1,1)'); await pg.click('[data-start]'); await pg.wait_for_timeout(1400)
+    r.ok(await pg.locator('.postcard.open [data-rate="2"][disabled]').count() == 1, 'cards: when time is up the card does not turn, or "fluent" is still possible')
+    await pg.click('[data-stop]'); await state('(T.set.sec=10,1)')
+
+    # the microphone: a right sentence turns the card
+    await pg.check('[data-flag=mic]'); await state('(T.set.decks=["v"],1)')
+    await pg.evaluate("window.SAY=[];Object.defineProperty(SAY,'shift',{value:()=>DE.training._test.state().S.q.de.replace(/[*.,!?]/g,'')})")
+    await pg.click('[data-start]')
+    try:
+        await pg.wait_for_selector('.rate .r2.hint', timeout=6000)
+    except Exception:
+        r.ok(False, 'cards: a right sentence said aloud does not turn the card')
+    await pg.click('[data-stop]'); await state('(T.set.mic=false,1)')
+
+    # drills, with the right answers and one wrong one
+    for v in ['verbs', 'nouns', 'connectors']:
+        await pg.click(f'[data-view={v}]'); await shot(v, full_page=True)
+        n = await state('D.items.length'); wrong = 0
+        for i in range(n):
+            q = await state('D.items[D.i]')
+            r.ok(len(set(q['options'])) == 4 and q['right'] in q['options'] and '___' in q['de'], f'{v} drill: bad question "{q["de"]}"')
+            pick = q['right'] if i else [o for o in q['options'] if o != q['right']][0]
+            await pg.click(f'[data-opt="{pick}"]')
+            if i and q.get('k'):
+                await pg.click('[data-case="Akkusativ"]' if q['k'] == 'A' else '[data-case="Dativ"]')
+            if i == 1: await pg.locator('#drill').screenshot(path=os.path.join(OUT, f'training-{v}-drill.png'))
+            await pg.click('[data-drill-next]')
+        r.ok(await state('D.right') == n - 1, f'{v} drill: {await state("D.right")} of {n} right after one mistake')
+        await pg.click('[data-drill-new]')
+    # every gap that a verb drill can show has the preposition exactly once
+    r.ok(await pg.evaluate("DE.training._test.verbs.filter(c=>!DE.training._test.gapOf(c).de.includes('___')).length") == 0, 'verbs drill: a sentence without a gap')
+    # search, without the dots
+    await pg.click('[data-view=verbs]'); await pg.fill('#q', 'argern'); await pg.wait_for_timeout(50)
+    r.ok(await pg.locator('.grp[open] li:visible').count() == 1, 'verbs: the search does not find "ärgern" written without dots')
+    # connectors: a word order as a filter, a card, another way to say it
+    await pg.click('[data-view=connectors]'); await pg.click('[data-order=noun]')
+    r.ok(4 < await pg.locator('[data-link]').count() < 12, 'connectors: the word order does not filter the list')
+    await pg.click('[data-link="trotz"]'); r.ok(await pg.inner_text('.linkCard h3') == 'trotz', 'connectors: tapping one does not show it')
+    await pg.click('[data-way="0"]'); r.ok(await pg.locator('.ways .sayIt').count() == 1, 'connectors: the sentence is not shown')
+    # talk
+    await pg.click('[data-view=talks]'); await shot('talks', full_page=True); await pg.click('[data-topic=projekt]')
+    await pg.evaluate('DE.talk.LIMITS.count=1'); await pg.check('[name=talkmode][value=clock]'); await pg.click('[data-go]'); await pg.wait_for_timeout(200); await pg.click('[data-go]'); await pg.wait_for_timeout(200)
+    await pg.click('[data-topic=""]')
+    r.ok(await pg.locator('[data-topic=projekt] .three .f').count() == 1, 'talk: the finished round is not shown in the list')
+
+    # a chapter that has been started adds its sentences
+    if os.path.exists(os.path.join(ROOT, 'chapters', 'ch01.js')):
+        await pg.evaluate("DE.store.set('s:ch01:en',{d:3,n:100,tabs:{},at:1})"); await pg.goto(URL + 'training.html'); await pg.wait_for_timeout(500)
+        r.ok(await pg.evaluate("DE.training.cards().filter(c=>c.deck==='s').length") == 20, 'cards: the sentences of a started chapter are missing')
+        r.ok(await pg.locator('[data-pick=decks][data-v=s]:not([disabled])').count() == 1, 'cards: the chapter sentences can not be chosen')
+
+    # Hungarian, everywhere: no English interface text left
+    await pg.click('[data-lang=hu]')
+    for v in ['today', 'verbs', 'nouns', 'connectors', 'talks']:
+        await pg.click(f'[data-view={v}]'); text = await pg.inner_text('#app')
+        left = [w for w in ['Which', 'Start', 'Show', 'Search', 'Level', 'the ', 'Tap '] if re.search(r'\b' + w, text)]
+        r.ok(not left, f'{v}: English left in the Hungarian page: {left}')
+    await pg.click('[data-view=today]'); await shot('hu')
+    r.ok(not errors, f'script errors: {errors[:3]}')
+    await ctx.close()
+
+    # phone width
+    ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
+    pg = await ctx.new_page(); await pg.goto(URL + 'training.html'); await pg.wait_for_timeout(300)
+    for v in ['today', 'verbs', 'nouns', 'connectors', 'talks']:
+        await pg.evaluate(f"document.querySelector('[data-view={v}]').click()"); await pg.wait_for_timeout(60)
+        over = await pg.evaluate('document.documentElement.scrollWidth-innerWidth')
+        r.ok(over <= 0, f'phone: {v} is {over}px wider than the screen')
+        await pg.screenshot(path=os.path.join(OUT, f'training-phone-{v}.png'))
+    await pg.tap('[data-view=today]'); await pg.tap('[data-start]'); await pg.wait_for_timeout(100); await pg.tap('[data-turn]')
+    over = await pg.evaluate('document.documentElement.scrollWidth-innerWidth'); r.ok(over <= 0, f'phone: the card is {over}px too wide')
+    await pg.screenshot(path=os.path.join(OUT, 'training-phone-card.png'))
+    await ctx.close(); await browser.close()
+    return r
+
+
 async def main():
     from playwright.async_api import async_playwright
     os.makedirs(OUT, exist_ok=True)
     arg = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else None
     if not arg:
         print(__doc__); sys.exit(1)
-    ids = sorted(os.path.basename(f)[:4] for f in glob.glob(os.path.join(ROOT, 'chapters', 'ch[0-9][0-9].js'))) if arg == 'all' else [arg.replace('.js', '').split('/')[-1]]
+    ids = sorted(os.path.basename(f)[:4] for f in glob.glob(os.path.join(ROOT, 'chapters', 'ch[0-9][0-9].js'))) if arg == 'all' else [] if arg == 'training' else [arg.replace('.js', '').split('/')[-1]]
     chrome = find_chrome(sys.argv)
     failed = 0
     async with async_playwright() as p:
@@ -339,7 +469,12 @@ async def main():
             async with gate:
                 return await test_chapter(p, chrome, cid)
 
-        for task in [asyncio.create_task(one(cid)) for cid in ids]:
+        async def training():
+            async with gate:
+                return await test_training(p, chrome)
+
+        jobs = [one(cid) for cid in ids] + ([training()] if arg in ('all', 'training') else [])
+        for task in [asyncio.create_task(j) for j in jobs]:
             r = await task
             cid = r.name
             if r.fails:

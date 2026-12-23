@@ -76,7 +76,7 @@ wenn|if, when|ha, amikor
 als|when; than; as|amikor; mint; -ként
 obwohl|although|bár, noha
 trotzdem|all the same, even so|mégis, ennek ellenére
-deshalb,deswegen,darum|that’s why, so|ezért
+deshalb,deswegen|that’s why, so|ezért
 also|so|tehát, szóval
 dann|then|aztán, akkor
 danach|after that|azután
@@ -144,6 +144,22 @@ wo|where|hol
 wohin|where (to)|hová
 woher|where from|honnan
 wie|how; like, as|hogyan; mint
+worauf|on what, for what|min, mire
+woran|on what, of what|min, mire
+worüber|about what|miről, min
+wovon|from what, of what|miről, mitől
+wofür|for what|mire, miért
+womit|with what|mivel
+wozu|what for, to what|minek, mihez
+daran|on it, of it|rajta, arra
+darauf|on it, for it|rajta, arra
+darüber|about it, over it|arról, fölötte
+davon|from it, of it|arról, attól
+dafür|for it|arra, azért
+dazu|to it, with it|ahhoz, hozzá
+dabei|while doing it, with it|közben, nála
+dagegen|against it|ellene
+darum|that’s why; around it|ezért; akörül
 wer|who|ki
 wen|whom|kit
 wem|whom, to whom|kinek
