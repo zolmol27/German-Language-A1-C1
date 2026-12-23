@@ -449,10 +449,26 @@ const head = (h, l) => `<div class="head"><h2>${h}</h2><p class="score" role="st
 
 /* ---------- 8. The tabs ---------- */
 
+/** English labels in the grammar tables, and the same in Hungarian (tools/check.js reports a label that is missing here). */
+const LABELS = {
+  'one': 'egy', 'two': 'kettő', 'many': 'több', 'singular': 'egyes szám', 'plural': 'többes szám', 'die, plural': 'die, többes szám', 'the': 'a, az', 'a': 'egy', 'a, an': 'egy', 'yes': 'igen', 'no': 'nem',
+  'who': 'ki', 'whom': 'kit', 'to whom': 'kinek', 'when': 'mikor', 'when?': 'mikor?', 'where': 'hol, hová', 'how': 'hogyan', 'how many?': 'hány?', 'name': 'név', 'from': 'honnan', 'home': 'lakóhely', 'your': 'a te … / az Ön …',
+  'verb': 'ige', 'verb,': 'ige,', 'verb next': 'utána az ige', 'verb last': 'ige a végén', '… verb,': '… ige,', 'verb + …': 'ige + …', 'modal verb': 'módbeli ige', 'with a verb': 'ige mellett', 'participle': 'befejezett melléknévi igenév', 'separable': 'elváló', 'connector': 'kötőszó', 'noun': 'főnév', 'pronoun': 'névmás', 'before a noun': 'főnév előtt',
+  'question word': 'kérdőszó', 'question': 'kérdés', 'answer': 'válasz', 'word': 'szó', 'example': 'példa', 'ending': 'végződés', 'short': 'röviden', 'time': 'idő', 'German': 'németül',
+  'first': 'első hely', 'first place': 'első hely', '2nd place': 'második hely', 'end': 'a végén', 'rest': 'a többi', 'start': 'kezdés',
+  'the reason': 'az ok', 'both are true': 'mindkettő igaz', 'not A, but B': 'nem A, hanem B', 'with sein': 'sein-nel', 'ge in the middle': 'ge középen', 'no ge-': 'nincs ge-',
+  'people': 'emberek', '(people)': '(emberek)', 'person': 'személy', 'person …': 'személy …', 'thing': 'dolog', 'things': 'dolgok', 'things + adjective': 'dolgok + melléknév', 'same person': 'ugyanaz a személy', 'two people': 'két személy',
+  'where to? Akkusativ': 'hová? Akkusativ', 'where? Dativ': 'hol? Dativ', 'where to? + Akk': 'hová? + Akk', 'where? + Dat': 'hol? + Dat', 'upright': 'áll', 'flat': 'fekszik', 'on the wall': 'a falon', 'Dat. both': 'Dat. mindkettő',
+  'polite': 'udvarias', 'polite: Sie *sind*': 'magázva: Sie *sind*', 'too direct': 'túl nyers', 'direct': 'közvetlen', 'indirect': 'közvetett', 'he does it: Nom.': 'ő csinálja: Nom.', 'somebody does it to him: Akk.': 'vele csinálják: Akk.',
+  'now': 'most', 'past': 'múlt', 'in the past': 'a múltban', 'even earlier': 'még korábban', 'news': 'hír', 'story': 'történet', 'imagined': 'elképzelt', 'real, in the past': 'valódi, a múltban',
+  'what happens': 'mi történik', 'and what doesn’t': 'és mi nem', 'nothing changes': 'semmi sem változik', '1 of 2': '2-ből 1', '0 of 2': '2-ből 0', '2 of 2': '2-ből 2',
+};
+
 /** Grammar: a card per rule with a table and examples, then a short gap exercise. */
 function grammar() {
   let n = 0;
-  const cell = c => typeof c === 'string' ? de(c).replace(/\*([^*]+)\*/g, '<b>$1</b>') : esc(X(c));   // *suis* is shown in red
+  const red = s => s.replace(/\*([^*]+)\*/g, '<b>$1</b>');   // *bin* is shown in red
+  const cell = c => typeof c !== 'string' ? esc(X(c)) : Object.hasOwn(LABELS, c) ? `<span lang="${L}">${red(esc(L === 'hu' ? LABELS[c] : c))}</span>` : red(de(c));
   const table = r => `<div class="scroll"><table class="gt" lang="de"><thead><tr>${r[0].map(c => `<th>${cell(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x => `<tr>${x.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#p-grammar').innerHTML = `<div class="sheet">${head(t('Grammar'), t('Read the rule and the examples, then do the short exercise under each one.'))}${S.grammar.map(g => `<section class="rule"><h3>${esc(X(g.title))}</h3><p>${esc(X(g.text))}</p>${g.table ? table(g.table) : ''}${g.examples ? `<ul class="ex">${g.examples.map(e => `<li><span lang="de">${de(e.de)}</span><span lang="${L}">${esc(E(e))}</span></li>`).join('')}</ul>` : ''}<ol class="q">${(g.drill || []).map(q => row('drill', n++, q)).join('')}</ol></section>`).join('')}${foot('drill')}</div>`;
 }

@@ -90,7 +90,7 @@ vocab:[
 {de:'zurückkommen',en:'to come back',hu:'visszajönni',sep:'zurück',ok:['wiederkommen'],forms:['zurückgekommen']},
 {de:'erzählen von',en:'to tell about',hu:'mesélni valamiről',c:'Dat',forms:['erzählt']},
 {de:'fertig sein mit',en:'to have finished with',hu:'készen lenni valamivel',c:'Dat',forms:['fertig mit']},
-{de:'aufmachen',en:'to open',hu:'kinyitni',sep:'auf',ok:['öffnen'],forms:['aufgemacht']},
+{de:'loslaufen',en:'to run off, to set off running',hu:'nekiindulni, elszaladni',sep:'los',forms:['losgelaufen']},
 {de:'anmachen',en:'to switch on',hu:'bekapcsolni',sep:'an',forms:['angemacht']}]},
 {name:{en:'What happened?',hu:'Mi történt?'},words:[
 {de:'backen',en:'to bake',hu:'sütni',forms:['gebacken']},
@@ -341,7 +341,7 @@ dictation:[
 /* ---------- Write ---------- */
 write:[
 {task:{en:'What did you do yesterday? Write five or six sentences.',hu:'Mit csináltál tegnap? Írj öt-hat mondatot.'},words:['zuerst','danach','aufräumen','telefonieren','zurückkommen','backen'],model:'Gestern war Sonntag. Zuerst habe ich bis zehn geschlafen. Danach habe ich die Küche aufgeräumt und einen Apfelkuchen gebacken. Am Nachmittag bin ich in den Park gegangen. Um fünf bin ich zurückgekommen und habe lange mit meiner Schwester telefoniert. Am Abend war der Kuchen weg, denn mein Bruder war auch zu Hause.'},
-{task:{en:'You found something on the street. Write a note for the front door.',hu:'Találtál valamit az utcán. Írj egy cédulát a kapura.'},words:['der Schlüssel','jemand','verlieren','suchen','niemand','aufmachen'],model:'Hat jemand einen Schlüssel verloren? Ich habe ihn heute Morgen vor dem Haus gefunden. Er ist klein und rot und macht keine Tür im Haus auf. Das habe ich schon probiert, Entschuldigung! Sucht ihn niemand? Dann behalte ich ihn, denn er ist sehr schön. Eure Nachbarin aus dem dritten Stock'},
+{task:{en:'You found something on the street. Write a note for the front door.',hu:'Találtál valamit az utcán. Írj egy cédulát a kapura.'},words:['der Schlüssel','jemand','verlieren','suchen','niemand','überall'],model:'Hat jemand einen Schlüssel verloren? Ich habe ihn heute Morgen vor dem Haus gefunden. Er ist klein und rot und macht keine Tür im Haus auf. Das habe ich schon überall probiert, Entschuldigung! Sucht ihn niemand? Dann behalte ich ihn, denn er ist sehr schön. Eure Nachbarin aus dem dritten Stock'},
 {task:{en:'A small accident in the kitchen: what happened?',hu:'Egy kis baleset a konyhában: mi történt?'},words:['das Mehl','das Ei','die Schüssel','werfen','überall','der Ofen'],model:'Am Samstag habe ich mit den Kindern gebacken. Zuerst war alles gut. Dann hat Mia ein Ei geworfen, und Leo hat gelacht. Danach hat Leo das Mehl geworfen. Es war überall: auf dem Tisch, im Ofen und auf der Katze. Die Schüssel war leer. Schließlich sind wir in die Bäckerei gegangen und haben einen Kuchen gekauft.'}
 ]
 });

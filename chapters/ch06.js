@@ -136,7 +136,7 @@ targets:['Sie geht um zehn Uhr zum Markt','Um fünf Uhr sind sie endlich beim Sc
 text:{en:'English says “I’m going to the park today”. German turns it round: first when, then where. Ich gehe heute in den Park. If there is a how, it stands in the middle: Ich fahre morgen mit dem Bus nach Berlin. You can also put the time in first place; then the verb comes right after it: Heute gehe ich in den Park.',hu:'A német sorrend szigorúbb, mint a magyar: előbb az idő, aztán a hely. Ich gehe heute in den Park. Ha van módja is, az középen áll: Ich fahre morgen mit dem Bus nach Berlin. Az időt a mondat elejére is teheted, akkor rögtön utána jön az ige: Heute gehe ich in den Park.'},
 table:[['who','verb','when','how','where'],['Ich','*fahre*','morgen','mit dem Bus','zum Schloss.'],['Tom','*geht*','um acht','zu Fuß','zur Arbeit.'],['Wir','*sind*','am Sonntag','–','zu Hause.']],
 examples:[{de:'Ich bin heute Abend im Café.',en:'I’m at the café this evening.',hu:'Ma este a kávézóban vagyok.'},{de:'Mia fährt jeden Tag mit dem Rad zur Schule.',en:'Mia goes to school by bike every day.',hu:'Mia mindennap biciklivel jár iskolába.'},{de:'Um neun steht der Bus vor der Tür.',en:'At nine the bus is outside the door.',hu:'Kilenckor a busz az ajtó előtt áll.'}],
-drill:[{en:'I’m going to the market tomorrow.',hu:'Holnap a piacra megyek. (Melyik jön előbb: morgen vagy mit Tom?)',de:'Ich gehe ___ zum Markt. (morgen / mit Tom: which one comes first?)',a:'morgen'},
+drill:[{en:'Are you going to Vienna tomorrow?',hu:'Holnap Bécsbe utazol?',de:'Fährst du ___ nach Wien?',a:'morgen'},
 {en:'On Monday we’re going to Berlin by train.',hu:'Hétfőn vonattal megyünk Berlinbe.',de:'Wir fahren am Montag ___ dem Zug nach Berlin.',a:'mit'},
 {en:'Eva is at home today.',hu:'Eva ma otthon van.',de:'Eva ist heute ___ Hause.',a:'zu'},
 {en:'Today we’re going to the cinema.',hu:'Ma moziba megyünk.',de:'Heute ___ (gehen) wir ins Kino.',a:'gehen'},
@@ -170,7 +170,7 @@ spot:[
 {de:'Gehst Sie bitte geradeaus!',bad:'Gehst',fix:'Gehen Sie bitte geradeaus!',en:'Please go straight on! (polite)',hu:'Kérem, menjen egyenesen!',why:{en:'Sie needs -en: Gehen Sie',hu:'a Sie mellé -en kell: Gehen Sie'}},
 {de:'Paul fährt am Freitag zu Berlin.',bad:'zu',fix:'Paul fährt am Freitag nach Berlin.',en:'Paul is going to Berlin on Friday.',hu:'Paul pénteken Berlinbe utazik.',why:{en:'cities: nach',hu:'városoknál nach'}},
 {de:'Ich bin müde und gehe zu Hause.',bad:'zu',fix:'Ich bin müde und gehe nach Hause.',en:'I’m tired and I’m going home.',hu:'Fáradt vagyok, és hazamegyek.',why:{en:'where to? nach Hause',hu:'hová? nach Hause'}},
-{de:'Wir steigen am Markt um den Bus aus.',bad:'um',fix:'Wir steigen am Markt aus dem Bus aus.',en:'We get off the bus at the market.',hu:'A piacnál szállunk le a buszról.',why:{en:'out of the bus: aus dem Bus',hu:'a buszból ki: aus dem Bus'}},
+{de:'Wir steigen am Markt von dem Bus aus.',bad:'von',fix:'Wir steigen am Markt aus dem Bus aus.',en:'We get off the bus at the market.',hu:'A piacnál szállunk le a buszról.',why:{en:'out of the bus: aus dem Bus',hu:'a buszból ki: aus dem Bus'}},
 {de:'Nehm den Schirm mit, es regnet!',bad:'Nehm',fix:'Nimm den Schirm mit, es regnet!',en:'Take the umbrella with you, it’s raining!',hu:'Vidd magaddal az esernyőt, esik!',why:{en:'du nimmst, so Nimm',hu:'du nimmst, tehát Nimm'}},
 {de:'Kinder, komm bitte ins Haus!',bad:'komm',fix:'Kinder, kommt bitte ins Haus!',en:'Children, please come into the house!',hu:'Gyerekek, gyertek be, kérlek, a házba!',why:{en:'more than one child: ihr kommt',hu:'több gyerek: ihr kommt'}}
 ],

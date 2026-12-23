@@ -34,6 +34,9 @@ const PREP = new Set('an auf aus bei durch für gegen in mit nach über um von v
 const words = s => s.split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)).length;
 const plainText = p => p.replace(/\[([^|\]]+)\|[^\]]*\]/g, '$1');
 const used = (V, word, text) => uses(V.find(v => norm(v.de) === norm(word)) || { de: word }, text);
+const LABELS = (0, eval)('(' + fs.readFileSync(path.join(ROOT, 'shared/workbook.js'), 'utf8').match(/const LABELS = (\{[\s\S]*?\n\});/)[1] + ')');
+const ENGLISH = /\b(the|a|time|verb|who|whom|when|what|yes|no|many|short|ending|one|two|first|second|2nd|place|with|but|then|rest|how|where|true|both|reason|words?|example|question|answer|German|English|not|and|or|to|for|of|is|it|you|he|she|polite|person|people|things?|past|same|only|next|last|start|noun|pronoun|adjective|participle|now|ago|direct|indirect|formal|separable|connector|upright|flat|name|from|home|your|singular|plural|year|news|story|earlier|imagined|real|nothing|changes|happens|somebody|still|too|say|before|after)\b(?![äöüß])/;
+const HUNGARIAN = /[őűáéíóú]|\b(egy|nem|igen|van|vagy|neki)\b/i;
 const POLITE = /(?!^)(?<![.!?„] )\b(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer)\b/;   // not at the start of a sentence, where it can mean "she"
 
 function checkChapter(file) {
@@ -124,6 +127,9 @@ function checkChapter(file) {
 
   /* 5. Grammar cards: rule, table, examples, drill, and each rule used in the story */
   const G = C.grammar || [];
+  G.forEach((g, i) => (g.table || []).forEach(r => {
+    r.forEach(c => { if (typeof c === 'string' && (ENGLISH.test(c.replace(/\*[^*]*\*/g, '')) || HUNGARIAN.test(c)) && !Object.hasOwn(LABELS, c)) warn(`grammar ${i + 1}: the table label "${c}" is in one language only (write {en, hu}, or add it to LABELS in shared/workbook.js)`); });
+  }));
   G.forEach((g, i) => {
     both(g.title, `grammar ${i + 1} title`); both(g.text, `grammar ${i + 1} text`);
     if (!Array.isArray(g.table) || g.table.length < 3) warn(`grammar ${i + 1}: needs a table of at least 2 rows`);

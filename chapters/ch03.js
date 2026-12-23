@@ -125,21 +125,21 @@ targets:['Es gibt keinen Tisch, keine Stühle','Am Samstag gibt es einen Flohmar
 text:{en:'es gibt means “there is” and also “there are”; it never changes. After it comes the Akkusativ, so der words need einen or keinen: Es gibt einen Tisch. If another word opens the sentence, the verb stays in second place: Hier gibt es keinen Aufzug. In a question it goes first: Gibt es hier ein Café?',hu:'Az es gibt azt jelenti: van, vannak; sosem változik. Tárgyeset áll utána, ezért a der szavak mellé einen vagy keinen kell: Es gibt einen Tisch. Ha más szó kezdi a mondatot, az ige akkor is a második helyen marad: Hier gibt es keinen Aufzug. Kérdésben elöl áll: Gibt es hier ein Café?'},
 table:[['','singular','plural'],['der','es gibt *einen* Tisch','es gibt zwei Tische'],['die','es gibt *eine* Lampe','es gibt *keine* Lampen'],['das','es gibt *ein* Bett','es gibt viele Betten']],
 examples:[{de:'Gibt es hier ein Café?',en:'Is there a café here?',hu:'Van itt egy kávézó?'},{de:'Heute gibt es Suppe.',en:'There’s soup today.',hu:'Ma leves van.'},{de:'In der Küche gibt es keinen Herd.',en:'There’s no stove in the kitchen.',hu:'A konyhában nincs tűzhely.'}],
-drill:[{en:'There’s no lift here.',hu:'Itt nincs lift.',de:'Hier gibt es ___ Aufzug. (no)',a:'keinen'},
-{en:'There’s a wardrobe in my room.',hu:'A szobámban van egy szekrény.',de:'In meinem Zimmer gibt es ___ Schrank. (a)',a:'einen'},
+drill:[{en:'There’s no lift here.',hu:'Itt nincs lift.',de:'Hier gibt es ___ Aufzug. (keinen, keine, kein?)',a:'keinen'},
+{en:'There’s a wardrobe in my room.',hu:'A szobámban van egy szekrény.',de:'In meinem Zimmer gibt es ___ Schrank. (einen, eine, ein?)',a:'einen'},
 {en:'Is there a kitchen here?',hu:'Van itt konyha?',de:'___ es hier eine Küche?',a:'Gibt'},
 {en:'There are a lot of old boxes in the cellar.',hu:'Sok régi láda van a pincében.',de:'Im Keller gibt es viele alte ___. (die Kiste)',a:'Kisten'},
-{en:'There’s no bread at the market.',hu:'A piacon nincs kenyér.',de:'Auf dem Markt gibt es ___ Brot. (no)',a:'kein'}]},
+{en:'There’s no bread at the market.',hu:'A piacon nincs kenyér.',de:'Auf dem Markt gibt es ___ Brot. (keinen, keine, kein?)',a:'kein'}]},
 {title:{en:'Where? in, an, auf, neben, unter',hu:'Hol? in, an, auf, neben, unter'},
 targets:['auf dem Platz neben der Kirche','Er steht in der Ecke, unter einem Baum','Emil sitzt unter dem Tisch','Die Stühle sind auf dem Tisch','Auf der Tür steht das Basilikum','Er steht im Hof unter dem Baum'],
 text:{en:'To say where something is, use in, an, auf, neben, unter, zwischen with the Dativ. der and das become dem, die becomes der, ein becomes einem, eine becomes einer. in dem is said im, and an dem is said am. auf is for “on top”; an is for walls and windows: das Bild an der Wand.',hu:'Ha azt mondod, hol van valami, az in, an, auf, neben, unter, zwischen után Dativ áll. A der és a das helyett dem, a die helyett der, az ein helyett einem, az eine helyett einer. Az in dem rövidítve im, az an dem pedig am. Az auf azt jelenti, a tetején; az an falnál és ablaknál kell: das Bild an der Wand.'},
 table:[['','the','a'],['der','unter *dem* Tisch','unter *einem* Tisch'],['die','neben *der* Tür','neben *einer* Tür'],['das','auf *dem* Bett','auf *einem* Bett'],['short','*im* Hof, *am* Fenster','']],
 examples:[{de:'Die Lampe steht auf dem Schrank.',en:'The lamp is on the wardrobe.',hu:'A lámpa a szekrényen áll.'},{de:'Mein Koffer ist unter dem Bett.',en:'My suitcase is under the bed.',hu:'A bőröndöm az ágy alatt van.'},{de:'Das Café ist neben der Post.',en:'The café is next to the post office.',hu:'A kávézó a posta mellett van.'}],
-drill:[{en:'The parrot is sitting on the chair.',hu:'A papagáj a széken ül.',de:'Der Papagei sitzt auf ___ Stuhl. (the)',a:'dem'},
-{en:'The picture is hanging on the wall.',hu:'A kép a falon lóg.',de:'Das Bild hängt an ___ Wand. (the)',a:'der'},
+drill:[{en:'The parrot is sitting on the chair.',hu:'A papagáj a széken ül.',de:'Der Papagei sitzt auf ___ Stuhl. (dem oder der?)',a:'dem'},
+{en:'The picture is hanging on the wall.',hu:'A kép a falon lóg.',de:'Das Bild hängt an ___ Wand. (dem oder der?)',a:'der'},
 {en:'The children are playing in the courtyard.',hu:'A gyerekek az udvarban játszanak.',de:'Die Kinder spielen ___ Hof. (in dem)',a:'im'},
-{en:'The bed is next to a window.',hu:'Az ágy egy ablak mellett áll.',de:'Das Bett steht neben ___ Fenster. (a)',a:'einem'},
-{en:'The milk is in the kitchen.',hu:'A tej a konyhában van.',de:'Die Milch ist in ___ Küche. (the)',a:'der'}]}
+{en:'The bed is next to a window.',hu:'Az ágy egy ablak mellett áll.',de:'Das Bett steht neben ___ Fenster. (einem oder einer?)',a:'einem'},
+{en:'The milk is in the kitchen.',hu:'A tej a konyhában van.',de:'Die Milch ist in ___ Küche. (dem oder der?)',a:'der'}]}
 ],
 
 /* ---------- Games ---------- */

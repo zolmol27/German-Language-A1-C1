@@ -85,14 +85,14 @@ vocab:[
 {de:'vorbeikommen',en:'to drop in',hu:'benézni valakihez',sep:'vorbei',forms:['vorbeigekommen']},
 {de:'verzichten auf',en:'to do without',hu:'lemondani valamiről',c:'Akk',forms:['verzichten']},
 {de:'sich setzen',en:'to sit down',hu:'leülni',forms:['gesetzt']},
-{de:'anrufen',en:'to call, phone',hu:'felhívni (telefonon)',sep:'an',forms:['Ruf deine Mutter an','angerufen'],note:{en:'With the Akkusativ: Ich rufe dich an.',hu:'Akkusativval: Ich rufe dich an.'}}]},
+{de:'weitergehen',en:'to walk on',hu:'továbbmenni',sep:'weiter',forms:['weitergegangen']}]},
 {name:{en:'How you are',hu:'Hogy vagy?'},words:[
 {de:'sich fühlen',en:'to feel',hu:'érezni magát',forms:['fühle','fühlt']},
 {de:'sich bewegen',en:'to move, get some exercise',hu:'mozogni',forms:['bewegen','bewegt']},
 {de:'vermissen',en:'to miss (somebody)',hu:'hiányolni valakit',forms:['vermisse']},
 {de:'schweigen',en:'to say nothing, be silent',hu:'hallgatni, nem szólni',forms:['schweigt']},
 {de:'untersuchen',en:'to examine',hu:'megvizsgálni',forms:['untersucht']},
-{de:'wehtun',en:'to hurt',hu:'fájni',sep:'weh',forms:['wehtut','tut mir der Rücken weh']},
+{de:'schütteln',en:'to shake',hu:'rázni, megrázni',forms:['geschüttelt']},
 {de:'merken',en:'to notice',hu:'észrevenni',forms:['gemerkt']},
 {de:'atmen',en:'to breathe',hu:'lélegezni',forms:['geatmet']}]},
 {name:{en:'Feelings, and one small word',hu:'Érzések, és egy kis szó'},words:[

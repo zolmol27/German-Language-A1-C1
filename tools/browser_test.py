@@ -375,6 +375,11 @@ async def test_chapter(p, chrome, cid):
         await kept_page(browser, r)
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
+        # a new visitor can begin from zero or with some German; after the first chapter there is one link to go on
+        r.ok(await pg.evaluate("[...document.querySelectorAll('.starts a')].map(a=>a.getAttribute('href')).join()") == 'chapters/ch01.html,chapters/ch21.html', 'roadmap: a new visitor is not offered chapters 1 and 21')
+        await pg.goto(URL + 'chapters/ch01.html'); await pg.wait_for_timeout(500)
+        await pg.goto(URL + 'index.html'); await pg.wait_for_timeout(900)
+        r.ok(await pg.locator('.starts').count() == 0 and await pg.locator('.stats a.btn[href="chapters/ch01.html"]').count() == 1, 'roadmap: the chapter opened last is not the one to go on with')
         r.ok(await pg.locator('.lineCard').count() == 5 and await pg.locator('.st').count() == 50, 'roadmap: not five lines with 50 chapters')
         levels = {(int(os.path.basename(f)[2:4]) - 1) // 10 for f in glob.glob(os.path.join(ROOT, 'chapters', 'ch[0-9][0-9].js'))}
         r.ok(await pg.locator('.planned:not([open])').count() == 5 - len(levels), 'roadmap: a level without chapters is not folded up')

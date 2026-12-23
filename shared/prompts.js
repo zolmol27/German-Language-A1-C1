@@ -30,7 +30,7 @@ Words
 - No English or Hungarian meaning twice. At least 12 single words of 3 to 11 letters (for the crossword).
 
 Grammar
-- One rule card per grammar point in the plan, in the plan's order: a title and 2 to 4 plain sentences in English and Hungarian, a table (write *word* to show it in red), 3 or 4 examples, and a drill of 5 sentences with one gap each. Say where the verb goes.
+- One rule card per grammar point in the plan, in the plan's order: a title and 2 to 4 plain sentences in English and Hungarian, a table (write *word* to show it in red, and a label that isn't German as {en, hu}), 3 or 4 examples, and a drill of 5 sentences with one gap each. Say where the verb goes.
 
 Games (make them fun and different from the previous chapter)
 - 2 "sort into boxes" games of 8 to 12 items about this chapter's grammar.

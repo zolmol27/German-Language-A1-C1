@@ -92,7 +92,7 @@ vocab:[
 {de:'weitermachen',en:'to carry on',hu:'folytatni',sep:'weiter',forms:['weitergemacht','macht jetzt hier weiter']},
 {de:'zusammenarbeiten mit',en:'to work together with',hu:'együtt dolgozni valakivel',c:'Dat',sep:'zusammen',forms:['zusammengearbeitet','arbeite']},
 {de:'überzeugt sein von',en:'to be convinced of',hu:'meggyőződve lenni valamiről',c:'Dat',forms:['davon überzeugt','bin überzeugt']},
-{de:'aufstehen',en:'to get up',hu:'felkelni',sep:'auf',forms:['aufgestanden','stehe']},
+{de:'ins Bett gehen',en:'to go to bed',hu:'lefeküdni aludni',forms:['ins Bett gegangen']},
 {de:'hochheben',en:'to lift up',hu:'felemelni',sep:'hoch',forms:['hochgehoben']}]},
 {name:{en:'Useful verbs',hu:'Hasznos igék'},words:[
 {de:'werden',en:'to become, get',hu:'válni valamivé, lenni',forms:['geworden','wird']},

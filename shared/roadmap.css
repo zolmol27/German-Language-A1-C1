@@ -11,6 +11,7 @@
 .stats b{font-size:36px;line-height:1}
 a.btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:6px;background:var(--btn);color:var(--btnink);text-decoration:none}
 a.btn.big{min-height:52px;font-size:19px;padding-inline:24px}
+.starts{display:flex;flex-wrap:wrap;gap:12px}
 
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;align-items:start;padding-top:20px;padding-bottom:40px}
 .lineCard{background:var(--sheet);border-radius:3px;padding:clamp(20px,3.6vw,40px);box-shadow:0 2px 0 var(--shadow)}

@@ -4,6 +4,19 @@ The newest version is first. The version you are using is shown at the bottom of
 
 When you make a new version: add a section here, and change `VERSION` in `shared/core.js` and the version at the top of `README.md`. Then run `node tools/stamp.js`.
 
+## Version 1.3 (23 December 2026)
+
+**New**
+- **A1 is complete, and with it the whole course: all 50 chapters are ready.** Chapters 1 to 10 are for people who start from zero. Lili arrives in Frau Brandt's house with three words of German: a parrot that corrects her, a waiter who sells kitchens, a table that is wider than the door, eleven people in one photo, an alarm clock that wakes everybody except her, a city tour by accident, a party in yellow, a birthday nobody has time for, a doctor who writes down the wrong recipe, and an hour in the lift with the neighbours (the A1 review).
+- On the first visit the roadmap offers two places to begin: chapter 1 from zero, or chapter 21 with some German.
+
+**Fixed**
+- Labels in the grammar tables ("verb", "first place", "the reason") were always in English, and a few always in Hungarian. They now follow the language you choose, and `tools/check.js` looks after it.
+- Chapter 20: *Basilikum* is a *das* word, not a *der* word.
+
+**Changed**
+- Chapters 11, 17 and 18 teach four new words in place of *aufmachen*, *anrufen*, *wehtun* and *aufstehen*, which are now taught in A1.
+
 ## Version 1.2.1 (23 December 2026)
 
 **Fixed**

@@ -1,6 +1,6 @@
 # Raus mit der Sprache! German A1–C1
 
-Version 1.2.1 · [What changed in each version](CHANGELOG.md)
+Version 1.3 · [What changed in each version](CHANGELOG.md)
 
 A German course for people who want to **speak**, not only understand. It has a roadmap of 50 chapters from A1 to C1 and a daily speaking training. Every explanation and translation is in English and Hungarian. Everything works offline except speaking your answers, which needs the internet. There is no account and no server.
 
@@ -12,15 +12,15 @@ Open `index.html` in this folder, or the website once GitHub Pages is switched o
 
 | Line | Chapters | Story | Status |
 |---|---|---|---|
-| **A1**, beginner | 1 to 10 | Lili arrives with three words of German | planned |
+| **A1**, beginner | 1 to 10 | Lili arrives in Frau Brandt’s house with three words of German | all 10 ready |
 | **A2**, elementary | 11 to 20 | Lili and her neighbours in Frau Brandt’s house | all 10 ready |
 | **B1**, intermediate | 21 to 30 | Nora moves to Regenfurt, into a flat without a kitchen | all 10 ready |
 | **B2**, upper intermediate | 31 to 40 | Nora's new job in an umbrella factory | all 10 ready |
 | **C1**, advanced | 41 to 50 | Decisions, negotiation, reading between the lines | all 10 ready |
 
-**Where to begin:** with some German already, start at chapter 21. B1 doesn't rely on words from the A chapters. With only the basics, start at chapter 11. B2 and C1 are about work: interviews, explaining a project or a process, meetings, decisions.
+**Where to begin:** from zero, start at chapter 1. It needs no German at all: every word has its translation, and the first sentences have two to five words. With only the basics, start at chapter 11. With some German already, start at chapter 21. B1 doesn't rely on words from the A chapters. B2 and C1 are about work: interviews, explaining a project or a process, meetings, decisions.
 
-A planned chapter already has its title, story idea, grammar, connectors and verbs, and a button that writes the prompt to build it. The last chapter of each level (10, 20, 30, 40, 50) is a **challenge and review** chapter.
+All 50 chapters are written. Each one has a button that writes the prompt to build it again, with your own story idea or words. The last chapter of each level (10, 20, 30, 40, 50) is a **challenge and review** chapter.
 
 ## How it makes you speak
 
@@ -85,7 +85,7 @@ The page follows your device: yellow by day, dark blue at night. The sun and the
 
 If something goes wrong, open **Problem log** at the bottom of the roadmap. It lists each problem once and says what you can do about it; the number counts the problems of the version you are using. The log never contains what you say or write, and nothing is sent. If it says that the page itself has a mistake, copy the log into a Claude chat.
 
-## Adding the next chapter
+## Changing a chapter or making a new one
 
 1. On the roadmap, open the chapter and press **Make the prompt to build it**. You can add a story idea, words you want, or other wishes.
 2. Start a new Claude chat. Paste the prompt and attach this whole folder as a zip.
