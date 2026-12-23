@@ -4,6 +4,23 @@ The newest version is first. The version you are using is shown at the bottom of
 
 When you make a new version: add a section here, and change `VERSION` in `shared/core.js` and the version at the top of `README.md`.
 
+## Version 1.2 (23 December 2026)
+
+**New**
+- **Day and night switch** (sun and moon) in the header of every page. Without a choice the page follows your device, as before. Printed stories stay white at night too.
+- Chapters 23 to 26 (B1): Grandma on a skateboard in 1974, a party in the backyard, a cold with too many helpers, and the man at the repair café who built the umbrella.
+
+**Fixed**
+- Microphone test: the menu buttons touched the white sheet below them, and the test's own buttons stood too close to the text.
+- Crossword: typing a letter before a word was chosen stopped the page with an error.
+- Leaving the page while your own recording started to play was noted as an error, although nothing was wrong.
+- Reading aloud: when a German voice fails, for example an online voice without internet, the next one is used. A device without a German voice now says so in the vocabulary.
+- Errors of browser extensions could be blamed on the page.
+
+**Changed: the problem log**
+- The number counts only real problems of the version you are using. Before, every answer with the microphone was counted, even a good one.
+- Each problem is listed once, in English or Hungarian, with what you can do about it. The technical lines are still below it, to copy or download.
+
 ## Version 1.1 (23 December 2026)
 
 **B2 and C1 are complete.** Sixteen new chapters, so all of 31 to 50 is ready.

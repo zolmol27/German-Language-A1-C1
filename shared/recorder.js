@@ -109,7 +109,9 @@ return {
   supported: !!((window.MediaRecorder || Context) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
   LIMITS, start, stop, quiet, player,
   cancel() { if (cur) finish(cur, '', true); },
-  play(url) { player.src = url; player.play().catch(e => DE.log('recorder-error', { error: 'playback', detail: e.name })); }
+  play(url) { player.src = url; 
+    player.play().catch(e => { if (e.name !== 'AbortError') DE.log('recorder-error', { error: 'playback', detail: e.name }); });   // AbortError: stopped before it began
+  }
 };
 })();
 addEventListener('pagehide', () => DE.recorder.cancel());

@@ -5,7 +5,7 @@
    yellow ground, navy ink, one red accent. At night the same idea in navy.
 
    Colours are plain values (no light-dark()), so older iPads show them too.
-   The Claude viewer and the iPad's dark mode both switch them below.
+   The night colours come from the device or from the switch (theme.js); paper stays white.
    ========================================================================== */
 
 /* ---------- 1. Colours ---------- */
@@ -25,10 +25,10 @@
   --shadow:#d9a400;--onred:#fff;--rule:#8d90d6;
   --a1:#1a2350;--a2:#d01f2d;--b1:#1f7a58;--b2:#6a4fc2;--c1:#a8456a;   /* the five lines on the roadmap */
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){
   color-scheme:dark;--ground:#1a2144;--sheet:#262f58;--ink:#f4f1e6;--mute:#b4bbdb;--red:#ff7176;--fill:#e2404a;--soft:#323c6b;--line:#4a5588;--ok:#7be0ae;--hl:#414d88;--btn:#ffcd2e;--btnink:#1a2144;--shadow:#0e1330;--onred:#1a2144;--rule:#6d78b8;--a1:#ffcd2e;--a2:#ff7176;--b1:#7be0ae;--b2:#b9a5ff;--c1:#ff9ec4}}
-:root[data-theme=dark]{
-  color-scheme:dark;--ground:#1a2144;--sheet:#262f58;--ink:#f4f1e6;--mute:#b4bbdb;--red:#ff7176;--fill:#e2404a;--soft:#323c6b;--line:#4a5588;--ok:#7be0ae;--hl:#414d88;--btn:#ffcd2e;--btnink:#1a2144;--shadow:#0e1330;--onred:#1a2144;--rule:#6d78b8;--a1:#ffcd2e;--a2:#ff7176;--b1:#7be0ae;--b2:#b9a5ff;--c1:#ff9ec4}
+@media screen{:root[data-theme=dark]{
+  color-scheme:dark;--ground:#1a2144;--sheet:#262f58;--ink:#f4f1e6;--mute:#b4bbdb;--red:#ff7176;--fill:#e2404a;--soft:#323c6b;--line:#4a5588;--ok:#7be0ae;--hl:#414d88;--btn:#ffcd2e;--btnink:#1a2144;--shadow:#0e1330;--onred:#1a2144;--rule:#6d78b8;--a1:#ffcd2e;--a2:#ff7176;--b1:#7be0ae;--b2:#b9a5ff;--c1:#ff9ec4}}
 
 /* ---------- 2. Base ---------- */
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -57,6 +57,7 @@ h1{font:400 clamp(30px,5vw,50px)/1.6 "Playwrite DE Grund","Segoe Script",cursive
 .langs{display:inline-flex;background:var(--soft);border-radius:8px;padding:3px}
 .langs button{background:none;color:var(--ink);padding-inline:12px}
 .langs button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.themes button{display:grid;place-items:center;padding-inline:11px}
 .line{overflow-x:auto;margin-top:8px;scrollbar-width:none}
 .rope{position:relative;min-width:980px;display:grid;grid-template-columns:repeat(var(--n),1fr);padding-bottom:26px}
 .rope>svg{position:absolute;inset:0 0 auto;width:100%;height:60px;overflow:visible}

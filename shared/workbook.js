@@ -226,7 +226,7 @@ function banner(msg, list) {
 function frame() {
   document.body.innerHTML = `
 <header><div class="wrap"><div class="top"><div><a class="crumb" href="../index.html" data-t="Back to the roadmap"></a><h1 id="title" lang="de"></h1></div>
-  <div class="acts2"><div class="langs" id="langs" role="group" data-ta="Translations in"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hu" lang="hu">Magyar</button></div><button type="button" id="next" data-t="Next chapter" hidden></button></div></div>
+  <div class="acts2"><div id="theme"></div><div class="langs" id="langs" role="group" data-ta="Translations in"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hu" lang="hu">Magyar</button></div><button type="button" id="next" data-t="Next chapter" hidden></button></div></div>
   <p class="sub" id="sub"></p></div>
   <div class="wrap line"><div class="rope" role="tablist" id="rope" data-ta="Exercises" style="--n:${TABS.length}"></div></div></header>
 <main class="wrap" id="main">
@@ -279,7 +279,7 @@ function go(k) {
 
 /** Fixed wording on the page (marked data-t / data-ta) in the chosen language. */
 function statics() {
-  document.documentElement.lang = L;
+  document.documentElement.lang = L; $('#theme').innerHTML = DE.theme.html(L);
   for (const e of $$('[data-t]')) e.textContent = t(e.dataset.t);
   for (const e of $$('[data-ta]')) e.setAttribute('aria-label', t(e.dataset.ta));
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === L));
@@ -958,6 +958,7 @@ function events() {
     e.target.value = ch; c.classList.remove('bad');
     if (ch) P.cw.l[id] = ch; else delete P.cw.l[id];
     cwDone(); save();
+    if (!cur || cur.id !== id) sel(CW.cells[id].in[0], id, false);   // typed without choosing a word first
     if (ch) step(1);
   });
   pc.addEventListener('keydown', e => {
@@ -968,7 +969,7 @@ function events() {
       e.preventDefault();
       const id = (x + m[0]) + ',' + (y + m[1]), q = CW.cells[id];
       if (q) { const k = q.in.find(k => CW.words[k].d === (m[1] ? 1 : 0)); sel(k != null ? k : q.in[0], id); }
-    } else if (e.key === 'Backspace' && !e.target.value) { e.preventDefault(); step(-1); }
+    } else if (e.key === 'Backspace' && !e.target.value) { e.preventDefault(); if (cur) step(-1); }
   });
   pc.addEventListener('click', e => {
     const q = e.target.closest('[data-clue]');

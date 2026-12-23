@@ -76,7 +76,7 @@ a.btn.big{min-height:52px;font-size:19px;padding-inline:24px}
 .views button[aria-selected=true]{background:var(--ink);color:var(--ground)}
 
 /* Grammar by level: one card per level, each with its colour */
-.gl,.vw{padding-top:20px;padding-bottom:40px}
+.gl,.vw,.mt{padding-top:20px;padding-bottom:40px}
 .lv-a1{--lc:var(--a1)}.lv-a2{--lc:var(--a2)}.lv-b1{--lc:var(--b1)}.lv-b2{--lc:var(--b2)}.lv-c1{--lc:var(--c1)}
 .jump{display:flex;gap:8px;flex-wrap:wrap}.gl .jump{margin-top:12px}.jump .pill{text-decoration:none;min-width:48px;height:34px;font-size:17px}
 .lvCard{background:var(--sheet);border-radius:3px;padding:clamp(18px,3vw,34px);box-shadow:0 2px 0 var(--shadow);margin-top:22px;border-top:8px solid var(--lc)}
@@ -114,6 +114,7 @@ nav.jump{margin-top:18px}
 .logbox{margin-top:8px;background:var(--sheet);border-radius:3px;padding:6px 16px}
 .logbox[open]{padding-bottom:16px}
 .logbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.logbox ul{margin:10px 0;padding-left:20px;max-width:80ch}.logbox li{margin:6px 0}.logbox li small{color:var(--mute);display:block}
 .logbox pre{max-height:260px;overflow:auto;margin:10px 0;padding:10px;background:var(--soft);font-size:13px;line-height:1.5}
 
 /* The microphone test (speech_check.js) */
@@ -125,4 +126,6 @@ nav.jump{margin-top:18px}
 .chkStep h3{margin:4px 0 6px;font-size:18px}.chkStep p{margin:6px 0}.chkStep .res:empty,.sc .end:empty{display:none}
 .level{height:14px;margin:12px 0;border-radius:7px;background:var(--sheet);overflow:hidden}.level i{display:block;height:100%;width:0;background:var(--ok);transition:width .1s}
 .sc .end{font-weight:600}
+.chkStep [data-sc]{margin:8px 0 10px}
+.sc [data-sc-play]{margin-left:-8px}
 .sc button.txt{display:inline-block}

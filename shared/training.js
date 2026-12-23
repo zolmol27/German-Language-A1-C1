@@ -320,7 +320,7 @@ function draw() {
   document.documentElement.lang = L;
   document.body.classList.toggle('running', !!S && !S.done && view === 'today');
   $('#app').innerHTML = `<header class="hero small"><div class="wrap"><div class="top"><div><a class="crumb" href="index.html">${t('Back to the roadmap')}</a><h1 lang="de">Sprechtraining</h1><p class="sub">${t('You already know a lot of German. Here you practise getting it out: one sentence, a few seconds, out loud.')}</p></div>
-  <div class="acts2"><div class="langs" role="group" aria-label="${t('Translations in')}"><button type="button" data-lang="en" lang="en" aria-pressed="${L === 'en'}">English</button><button type="button" data-lang="hu" lang="hu" aria-pressed="${L === 'hu'}">Magyar</button></div></div></div>
+  <div class="acts2">${DE.theme.html(L)}<div class="langs" role="group" aria-label="${t('Translations in')}"><button type="button" data-lang="en" lang="en" aria-pressed="${L === 'en'}">English</button><button type="button" data-lang="hu" lang="hu" aria-pressed="${L === 'hu'}">Magyar</button></div></div></div>
   <nav class="views" role="tablist" aria-label="${t('Views')}">${VIEWS.map(([k, n]) => `<button type="button" role="tab" data-view="${k}" aria-selected="${view === k}">${t(n)}</button>`).join('')}</nav></div></header>
   <main class="wrap train" id="view"></main>`;
   if (view === 'talks' && topic) openTopic(); else $('#view').innerHTML = VIEWS.find(v => v[0] === view)[2]();

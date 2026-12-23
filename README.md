@@ -1,6 +1,6 @@
 # Raus mit der Sprache! German A1–C1
 
-Version 1.1 · [What changed in each version](CHANGELOG.md)
+Version 1.2 · [What changed in each version](CHANGELOG.md)
 
 A German course for people who want to **speak**, not only understand. It has a roadmap of 50 chapters from A1 to C1 and a daily speaking training. Every explanation and translation is in English and Hungarian. Everything works offline except speaking your answers, which needs the internet. There is no account and no server.
 
@@ -14,7 +14,7 @@ Open `index.html` in this folder, or the website once GitHub Pages is switched o
 |---|---|---|---|
 | **A1**, beginner | 1 to 10 | Lili arrives with three words of German | planned |
 | **A2**, elementary | 11 to 20 | Lili and her neighbours in Frau Brandt’s house | planned |
-| **B1**, intermediate | 21 to 30 | Nora moves to Regenfurt, into a flat without a kitchen | 21 and 22 ready |
+| **B1**, intermediate | 21 to 30 | Nora moves to Regenfurt, into a flat without a kitchen | 21 to 26 ready |
 | **B2**, upper intermediate | 31 to 40 | Nora's new job in an umbrella factory | all 10 ready |
 | **C1**, advanced | 41 to 50 | Decisions, negotiation, reading between the lines | all 10 ready |
 
@@ -81,7 +81,9 @@ The recordings in the Listening tab are read by your device's own German voice. 
 
 Progress is saved in the browser on that device, separately for English and Magyar, so two people can share one device. It does not move between devices. Clearing the browser's data deletes it.
 
-If something goes wrong, open **Problem log** at the bottom of the roadmap. It never contains what you say or write, and nothing is sent.
+The page follows your device: yellow by day, dark blue at night. The sun and the moon in the header overrule that on every page. Printed stories always stay white.
+
+If something goes wrong, open **Problem log** at the bottom of the roadmap. It lists each problem once and says what you can do about it; the number counts the problems of the version you are using. The log never contains what you say or write, and nothing is sent. If it says that the page itself has a mistake, copy the log into a Claude chat.
 
 ## Adding the next chapter
 
@@ -119,6 +121,7 @@ shared/
   talk.js             the three-round Talk, used by chapters and training
   answers.js          compares an answer with the right ones
   core.js, log.js     small helpers, saved data, version number; the problem log
+  theme.js            day and night colours, and their switch
   voice.js            German text to speech
   mic.js, net.js, platform.js, recorder.js, speaking.js,
   speech_check.js, speech_text.js, transcript.js   speech to text and recording

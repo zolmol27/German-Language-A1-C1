@@ -44,7 +44,9 @@ const HU={'German from A1 to C1, to say it and not only to understand it. Fifty 
 'No word matches.':'Nincs találat.','{a} of {b} right in the test':'{a}/{b} helyes a tesztben','from chapter {n}':'a(z) {n}. fejezetből','Build a chapter to see its words here.':'Készíts el egy fejezetet, és itt megjelennek a szavai.',
 'Version {v}':'{v} verzió','What changed':'Mi változott','Problem log':'Hibanapló',
 'If something goes wrong, such as the microphone, the details are written here. They stay on this device and never contain your answers.':'Ha valami nem működik, például a mikrofon, a részletek ide kerülnek. Ezen az eszközön maradnak, és soha nem tartalmazzák a válaszaidat.',
-'Nothing has gone wrong so far.':'Eddig nem volt hiba.','Download the log':'Napló letöltése','Copy the log':'Napló másolása','Clear the log':'Napló törlése','Copied.':'Kimásolva.',
+'Nothing has gone wrong so far.':'Eddig nem volt hiba.','The lines below are only notes, or come from an older version.':'Az alábbi sorok csak jegyzetek, vagy egy régebbi verzióból valók.',
+'The page itself has a mistake. Copy the log and paste it into a Claude chat, so it can be fixed.':'Magában az oldalban van hiba. Másold ki a naplót, és illeszd be egy Claude-csevegésbe, hogy ki lehessen javítani.','The device could not read German aloud. Reload the page. If it happens again, add a German voice in the settings of the device.':'Az eszköz nem tudta németül felolvasni a szöveget. Töltsd újra az oldalt. Ha megint előfordul, adj hozzá német hangot az eszköz beállításaiban.','The browser would not play your recording. Record it once more.':'A böngésző nem játszotta le a felvételt. Vedd fel még egyszer.',
+'This device has no German voice, so it can’t read the words aloud. On an iPad, add one in Settings, Accessibility, Spoken Content, Voices.':'Ezen az eszközön nincs német hang, ezért nem tudja felolvasni a szavakat. iPaden itt adhatsz hozzá: Beállítások, Kisegítő lehetőségek, Felolvasott tartalom, Hangok.','Download the log':'Napló letöltése','Copy the log':'Napló másolása','Clear the log':'Napló törlése','Copied.':'Kimásolva.',
 'e.g. a small mystery at a train station':'pl. egy kis rejtély egy vasútállomáson','e.g. more speaking practice, a funny ending':'pl. több beszédgyakorlás, vicces befejezés'};
 const t=(s,v)=>{let o=L==='hu'&&HU[s]||s;if(v)for(const k in v)o=o.split('{'+k+'}').join(v[k]);return o};
 const X=v=>v==null?'':typeof v==='string'?v:(L==='hu'&&v.hu||v.en||'');
@@ -105,12 +107,12 @@ function draw(){
   $('#app').innerHTML=`
 <header class="hero"><div class="wrap"><div class="top">
   <div><h1 lang="de">Raus mit der Sprache!</h1><p class="sub">${t('German from A1 to C1, to say it and not only to understand it. Fifty short stories, each with its connectors, its verbs and something to say out loud. From B2 on it is about work, projects and interviews.')}</p><p class="idiom">${t('“Out with the language!” is what Germans say when it’s time to spit it out.')}</p></div>
-  <div class="acts2"><div class="langs" role="group" aria-label="${t('Translations in')}"><button type="button" data-lang="en" lang="en" aria-pressed="${L==='en'}">English</button><button type="button" data-lang="hu" lang="hu" aria-pressed="${L==='hu'}">Magyar</button></div></div></div>
+  <div class="acts2">${DE.theme.html(L)}<div class="langs" role="group" aria-label="${t('Translations in')}"><button type="button" data-lang="en" lang="en" aria-pressed="${L==='en'}">English</button><button type="button" data-lang="hu" lang="hu" aria-pressed="${L==='hu'}">Magyar</button></div></div></div>
   <div class="stats"><p><b>${ready.length}/${R.length}</b> ${t('chapters ready')}</p><p><b>${done}%</b> ${t('done in the ready chapters')}</p>
   ${last?`<a class="btn big" href="chapters/${last.id}.html">${t(pct(last)?'Continue with chapter {n}':'Start with chapter {n}',{n:last.n})}</a>`:''}</div>
   <a class="drillCard" href="training.html"><span><b>${t('Speaking training')}</b><span>${t('Ten minutes a day: see a sentence, say it in German before the clock runs out. Verbs with their prepositions, connectors, interview questions.')}</span>${waiting()?`<em>${t('{n} cards are waiting today',{n:waiting()})}</em>`:''}</span><span class="btn">${t('Start training')}</span></a></div></header>
 <nav class="wrap views" role="tablist" aria-label="${t('Views')}">${VIEWS.map(([k,n])=>`<button type="button" role="tab" data-view="${k}" aria-selected="${view===k}">${t(n)}</button>`).join('')}</nav>
-${view==='grammar'?grammarView():view==='words'?wordsView():view==='speech'?`<main class="wrap"><div class="sheet sc" id="speechCheck"></div></main><footer class="wrap how">${about()}</footer>`:`<nav class="wrap jump" aria-label="${t('Levels')}">${LEVELS.map(({id})=>`<a href="#line-${id}" class="pill lv-${id.toLowerCase()}">${id}</a>`).join('')}</nav>
+${view==='grammar'?grammarView():view==='words'?wordsView():view==='speech'?`<main class="wrap mt"><div class="sheet sc" id="speechCheck"></div></main><footer class="wrap how">${about()}</footer>`:`<nav class="wrap jump" aria-label="${t('Levels')}">${LEVELS.map(({id})=>`<a href="#line-${id}" class="pill lv-${id.toLowerCase()}">${id}</a>`).join('')}</nav>
 <main class="wrap map">${LEVELS.map(line).join('')}</main>
 <footer class="wrap how"><h2>${t('How to add a chapter')}</h2><ol>${['Open the chapter on its line and make the prompt.','Start a new Claude chat, paste the prompt and attach this whole folder as a zip.','Put the two files you get back (chNN.js and chNN.html) into the chapters folder. This page finds them by itself.'].map(s=>`<li>${t(s)}</li>`).join('')}</ol>${about()}</footer>`}`;
   if(view==='speech')DE.speechCheck.open($('#speechCheck'),L)}
@@ -124,10 +126,15 @@ function line({id,name,about,chapters:[a,b]}){const mine=R.filter(c=>c.level===i
   return`<section class="lineCard lv-${id.toLowerCase()}" id="line-${id}"><h2><span class="pill">${id}</span>${t('Line {l}',{l:id})}</h2><p class="lead">${t('{name}: chapters {a} to {b}',{name:X(name),a,b})}. ${esc(X(about))}</p>${ready?list:`<details class="planned" data-plan="${id}" ${unfolded.has(id)?'open':''}><summary>${t('Planned: {n} chapters',{n:mine.length})}</summary>${list}</details>`}${cando(id)}</section>`}
 
 /* ---------- Version and problem log ---------- */
-function about(){const n=DE.log.all().length;
+const WHY={'script-error':'The page itself has a mistake. Copy the log and paste it into a Claude chat, so it can be fixed.','voice-error':'The device could not read German aloud. Reload the page. If it happens again, add a German voice in the settings of the device.',playback:'The browser would not play your recording. Record it once more.'};
+/** Each kind of problem once, the newest first, with what to do about it. */
+function problems(){const seen=new Map();DE.log.problems().reverse().forEach(x=>{const k=x.event==='mic-answer'?x.result:x.error==='playback'?x.error:x.event==='recorder-error'?x.error:x.event;if(!seen.has(k))seen.set(k,x)});
+  return[...seen].map(([k,x])=>`<li>${WHY[k]?t(WHY[k]):esc(DE.speechText('err-'+k,L))}<small>${esc(new Date(x.at).toLocaleString(L))}</small></li>`).join('')}
+function about(){const n=DE.log.all().length,bad=DE.log.problems().length;
   return`<p class="ver">${t('Version {v}',{v:DE.VERSION})} · <a href="${REPO}/blob/main/CHANGELOG.md">${t('What changed')}</a></p>
-  <details class="logbox"><summary>${t('Problem log')} (${n})</summary><p class="lead">${t('If something goes wrong, such as the microphone, the details are written here. They stay on this device and never contain your answers.')}</p>
-  ${n?`<pre tabindex="0">${esc(DE.log.text())}</pre><div class="btns"><button type="button" data-log="download">${t('Download the log')}</button><button type="button" class="alt" data-log="copy">${t('Copy the log')}</button><button type="button" class="alt" data-log="clear">${t('Clear the log')}</button><p class="note" role="status"></p></div>`:`<p>${t('Nothing has gone wrong so far.')}</p>`}</details>`}
+  <details class="logbox"><summary>${t('Problem log')} (${bad})</summary><p class="lead">${t('If something goes wrong, such as the microphone, the details are written here. They stay on this device and never contain your answers.')}</p>
+  ${bad?`<ul>${problems()}</ul>`:`<p>${t('Nothing has gone wrong so far.')}${n?' '+t('The lines below are only notes, or come from an older version.'):''}</p>`}
+  ${n?`<pre tabindex="0">${esc(DE.log.text())}</pre><div class="btns"><button type="button" data-log="download">${t('Download the log')}</button><button type="button" class="alt" data-log="copy">${t('Copy the log')}</button><button type="button" class="alt" data-log="clear">${t('Clear the log')}</button><p class="note" role="status"></p></div>`:''}</details>`}
 function logAction(b){const box=b.closest('.logbox'),note=$('.note',box);
   if(b.dataset.log==='download')DE.log.download();
   if(b.dataset.log==='copy')copy($('pre',box),DE.log.text(),note,'Copied.');
@@ -173,7 +180,7 @@ function filter(){const q=norm(query.trim()),boxes=$$('.vch');let any=false;
   const none=$('.vw .none');if(none)none.hidden=any}
 document.addEventListener('click',e=>{
   const vw=e.target.closest('[data-view]');if(vw){view=vw.dataset.view;try{history.replaceState(null,'','#'+view)}catch(x){}draw();const b=$(`[data-view="${view}"]`);if(b)b.focus();return}
-  const hr=e.target.closest('[data-hear]');if(hr){DE.voice.stop();DE.voice.speak(hr.dataset.hear);return}
+  const hr=e.target.closest('[data-hear]');if(hr){DE.voice.stop();DE.voice.speak(hr.dataset.hear).then(ok=>{const p=$('.vw>.lead');if(!ok&&p&&!DE.voice.available())p.textContent=t('This device has no German voice, so it can’t read the words aloud. On an iPad, add one in Settings, Accessibility, Spoken Content, Voices.')});return}
   const lg=e.target.closest('[data-log]');if(lg){logAction(lg);return}
   const lang=e.target.closest('[data-lang]');if(lang){L=lang.dataset.lang;LS.set('lang',L);draw();return}
   const st=e.target.closest('[data-st]');if(st){const id=st.dataset.st;open.has(id)?open.delete(id):open.add(id);redraw(id);return}

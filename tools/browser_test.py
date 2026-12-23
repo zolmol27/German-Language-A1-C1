@@ -242,6 +242,39 @@ async def play(pg, S, r, cid=''):
     await full('write')
 
 
+async def day_and_night(browser, r):
+    """The switch in the header: on every page, remembered, and printed pages stay white."""
+    ground = 'getComputedStyle(document.body).backgroundColor'
+    DAY, NIGHT = 'rgb(255, 205, 46)', 'rgb(26, 33, 68)'
+    ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, color_scheme='light')
+    pg = await ctx.new_page()
+    await pg.goto(URL + 'index.html'); await pg.wait_for_timeout(900)
+    r.ok(await pg.evaluate(ground) == DAY, 'day and night: does not follow the device (day)')
+    await pg.click('[data-set-theme=dark]')
+    r.ok(await pg.evaluate(ground) == NIGHT, 'day and night: the switch does nothing')
+    for page in ['index.html', 'training.html', 'chapters/ch21.html']:
+        await pg.goto(URL + page); await pg.wait_for_timeout(700)
+        r.ok(await pg.evaluate(ground) == NIGHT, f'day and night: forgotten on {page}')
+        r.ok(await pg.get_attribute('[data-set-theme=dark]', 'aria-pressed') == 'true', f'day and night: {page} presses the wrong button')
+        r.ok(await pg.evaluate('document.documentElement.scrollWidth-innerWidth') <= 0, f'day and night: {page} is wider than the phone')
+    await pg.click('[data-lang=hu]')
+    r.ok(await pg.get_attribute('[data-set-theme=dark]', 'aria-label') == 'Éjszaka', 'day and night: not in Hungarian')
+    await pg.emulate_media(media='print')
+    r.ok(await pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()") == '#1a2350', 'day and night: prints in night colours')
+    await pg.emulate_media(media='screen', color_scheme='dark')
+    await pg.click('[data-set-theme=light]')
+    r.ok(await pg.evaluate(ground) == DAY, 'day and night: day cannot be chosen on a dark device')
+    await pg.click('[data-set-theme=dark]')
+    r.ok(await pg.evaluate("document.documentElement.dataset.theme") is None, 'day and night: does not follow the device again')
+    # a letter typed before a word was chosen (it once stopped the crossword)
+    errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.evaluate("location.hash='crossword'"); await pg.wait_for_timeout(200)
+    await pg.evaluate("(i=>{i.value='a';i.dispatchEvent(new Event('input',{bubbles:true}))})(document.querySelector('.cell input'))")
+    r.ok(not errs and await pg.locator('.cell.hl').count() > 1, f'crossword: a letter typed before choosing a word fails {errs}')
+    await ctx.close()
+
+
 async def test_chapter(p, chrome, cid):
     r = Report(cid)
     browser = await p.chromium.launch(executable_path=chrome, args=['--no-sandbox']) if chrome else await p.chromium.launch()
@@ -315,6 +348,7 @@ async def test_chapter(p, chrome, cid):
     await pg.goto(URL + 'index.html'); await pg.wait_for_timeout(900)
     r.ok(await pg.locator(f'.st:not(.todo) [data-st="{cid}"]').count() == 1, 'the roadmap does not show the chapter as built')
     if cid == 'ch21':   # the roadmap's other views, checked once
+        await day_and_night(browser, r)
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         r.ok(await pg.locator('.lineCard').count() == 5 and await pg.locator('.st').count() == 50, 'roadmap: not five lines with 50 chapters')
@@ -326,7 +360,15 @@ async def test_chapter(p, chrome, cid):
         r.ok(await pg.evaluate("Prompts.chapter(47,{},{}).includes(LEVELS[4].exam)"), 'roadmap: the prompt for a C1 chapter does not name its exam')
         r.ok(await pg.evaluate("(p=>p.includes('start from zero')&&p.includes('Lili')&&!p.includes('about Nora'))(Prompts.chapter(3,{},{}))"), 'roadmap: the prompt for an A1 chapter is not written for beginners')
         r.ok(await pg.locator('a[href="training.html"]').count() == 1, 'roadmap: no link to the speaking training')
-        await pg.evaluate("DE.log('test',{note:'<b>'})"); await pg.reload(); await pg.wait_for_timeout(900)
+        await pg.click('[data-view=speech]'); await pg.wait_for_timeout(200)
+        gap = await pg.evaluate("document.querySelector('.sc').getBoundingClientRect().top-Math.max(...[...document.querySelectorAll('.views button')].map(b=>b.getBoundingClientRect().bottom))")
+        r.ok(gap >= 16, f'microphone test: only {gap}px between the menu and the sheet')
+        await pg.click('[data-view=map]')
+        await pg.evaluate("DE.log('test',{note:'<b>'});DE.log('mic-answer',{result:'words'})"); await pg.reload(); await pg.wait_for_timeout(900)
+        r.ok('(0)' in await pg.inner_text('.logbox summary'), 'problem log: a note is counted as a problem')
+        await pg.evaluate("DE.log('mic-answer',{result:'nomic'});DE.log('mic-answer',{result:'nomic'})"); await pg.reload(); await pg.wait_for_timeout(900)
+        r.ok('(2)' in await pg.inner_text('.logbox summary'), 'problem log: the problems are not counted')
+        r.ok(await pg.locator('.logbox li').count() == 1 and 'No microphone' in await pg.text_content('.logbox li'), 'problem log: does not say once what to do')
         await pg.click('.logbox summary')
         r.ok('"note":"<b>"' in await pg.inner_text('.logbox pre'), 'problem log: the event is not shown')
         await pg.click('[data-log=clear]')

@@ -2,8 +2,9 @@
    Core helpers, shared by the roadmap page and every chapter page.
 
    Everything shared lives on one global, DE. The other modules add to it:
-     core.js          DE.VERSION, DE.$, DE.$$, DE.esc, DE.store   (this file, first)
-     log.js           DE.log         a small error log, kept in this browser
+     core.js          DE.VERSION, DE.$, DE.$$, DE.esc, DE.store   (this file, first, in the head)
+     theme.js         DE.theme       day and night colours
+     log.js           DE.log         a small problem log, kept in this browser
      platform.js      DE.platform    which browser and device, and how it behaves
      net.js           DE.net         is there an internet connection?
      transcript.js    DE.transcript  speech results to text (pure functions)
@@ -18,7 +19,7 @@
    ========================================================================== */
 window.DE = {
   /** Shown on the roadmap and written into every log. Bump it with CHANGELOG.md. */
-  VERSION: '1.1',
+  VERSION: '1.2',
 
   $: (sel, root = document) => root.querySelector(sel),
   $$: (sel, root = document) => [...root.querySelectorAll(sel)],
@@ -31,6 +32,7 @@ window.DE = {
    * page too; the browser reports their errors without a file, or with another address.
    */
   ownError(e) {
+    if (/^ResizeObserver loop/.test(e.message)) return false;   // a harmless notice some extensions cause
     if (location.protocol === 'file:') return true;   // here browsers hide the file of every error
     try { return new URL(e.filename).origin === location.origin; } catch (x) { return false; }
   },
