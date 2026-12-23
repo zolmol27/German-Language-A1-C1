@@ -242,6 +242,29 @@ async def play(pg, S, r, cid=''):
     await full('write')
 
 
+async def kept_page(browser, r):
+    """After an update the browser may still have the old page: it must fetch itself again, not stay at "Loading"."""
+    import re
+    async def one(page):
+        ctx = await browser.new_context(); pg = await ctx.new_page(); first = [True]
+        async def serve(route):
+            f = route.request.url.split('://', 1)[1].split('/', 1)[1].split('?')[0]; path = os.path.join(ROOT, f)
+            if not os.path.exists(path): return await route.fulfill(status=404, body='')
+            body = open(path, 'rb').read()
+            if f == page and first[0]:   # the page as version 1.1 had it
+                first[0] = False
+                body = re.sub(r'\?v=[^"]*|<script src="[^"]*theme.js[^>]*></script>', '', body.decode()).encode()
+            kind = {'.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html'}.get(os.path.splitext(f)[1], 'application/octet-stream')
+            await route.fulfill(body=body, content_type=kind)
+        await pg.route('http://kept.test/**', serve)
+        await pg.goto('http://kept.test/' + page, wait_until='commit')
+        try: await pg.wait_for_selector('[data-set-theme]', timeout=10000)
+        except Exception: r.ok(False, f'an old {page} kept by the browser stays at "Loading"')
+        else: r.ok(True, '')
+        await ctx.close()
+    for page in ['index.html', 'training.html', 'chapters/ch21.html']: await one(page)
+
+
 async def day_and_night(browser, r):
     """The switch in the header: on every page, remembered, and printed pages stay white."""
     ground = 'getComputedStyle(document.body).backgroundColor'
@@ -349,6 +372,7 @@ async def test_chapter(p, chrome, cid):
     r.ok(await pg.locator(f'.st:not(.todo) [data-st="{cid}"]').count() == 1, 'the roadmap does not show the chapter as built')
     if cid == 'ch21':   # the roadmap's other views, checked once
         await day_and_night(browser, r)
+        await kept_page(browser, r)
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         r.ok(await pg.locator('.lineCard').count() == 5 and await pg.locator('.st').count() == 50, 'roadmap: not five lines with 50 chapters')

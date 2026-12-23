@@ -53,5 +53,7 @@ test('noun and verb, with form', u('eine Entscheidung treffen', 'to make a decis
 test('noun and verb, without the noun', u('eine Entscheidung treffen', 'to make a decision', 'Wir haben uns getroffen.', { forms: ['getroffen'] }), false);
 test('adjective with partner', u('verantwortlich für', 'responsible for', 'Dafür bin ich verantwortlich.'));
 test('adjective with ending', u('zuverlässig', 'reliable', 'ein zuverlässiger Mensch'));
+// Every page asks for the files of this version (tools/stamp.js)
+test('version in every page', require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'stamp.js'), '--check']).status, 0);
 console.log(bad ? `${bad} of ${n} failed` : `unit tests: OK (${n} checks)`);
 process.exit(bad ? 1 : 0);

@@ -15,6 +15,12 @@
    ========================================================================== */
 (function(){
 'use strict';
+// A page kept by the browser from before version 1.2 has no theme.js: fetch the page again, once
+if (!DE.theme) {
+  let tried = true; try { tried = sessionStorage.getItem('deB:fresh'); sessionStorage.setItem('deB:fresh', '1'); } catch (e) {}
+  if (!tried && window.fetch) { window.Workbook = window.Workbook || { chapter() {} }; fetch(location.href.split('#')[0], { cache: 'reload' }).then(() => location.reload(), () => location.reload()); return; }
+  DE.theme = { html: () => '' };
+}
 const {$,$$,esc,store:LS}=DE;
 const typo=s=>String(s).replace(/'/g,'’');
 let L=LS.get('lang')==='hu'?'hu':'en';
@@ -60,8 +66,9 @@ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 // Each chapter file calls Workbook.chapter(); on this page that only registers it
 window.Workbook={chapter(c){built[c.id]=c}};
 let pending=R.length;
-R.forEach(c=>{const s=document.createElement('script');s.src='chapters/'+c.id+'.js';
+R.forEach(c=>{const s=document.createElement('script');s.src='chapters/'+c.id+'.js?v='+DE.VERSION;
   s.onload=s.onerror=()=>{s.remove();if(--pending===0)draw()};document.head.appendChild(s)});
+setTimeout(()=>{if(pending>0)draw()},8000);   // a file that hangs must not keep the page empty; it is drawn again when all have answered
 
 const sum=c=>LS.get('s:'+c.id+':'+L);                 // saved by the chapter page
 const pct=c=>{const s=sum(c);return s&&s.n?Math.round(s.d/s.n*100):0};

@@ -2,7 +2,13 @@
 
 The newest version is first. The version you are using is shown at the bottom of the roadmap page. Your saved progress stays when a new version arrives.
 
-When you make a new version: add a section here, and change `VERSION` in `shared/core.js` and the version at the top of `README.md`.
+When you make a new version: add a section here, and change `VERSION` in `shared/core.js` and the version at the top of `README.md`. Then run `node tools/stamp.js`.
+
+## Version 1.2.1 (23 December 2026)
+
+**Fixed**
+- After an update the page could stay at "Loading the roadmap…", because the browser combined the saved old page with new scripts. Every file now carries the version in its address, and an old page fetches itself again.
+- One chapter file that doesn't answer no longer keeps the roadmap empty.
 
 ## Version 1.2 (23 December 2026)
 

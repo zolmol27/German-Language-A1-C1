@@ -1,6 +1,6 @@
 # Raus mit der Sprache! German A1–C1
 
-Version 1.2 · [What changed in each version](CHANGELOG.md)
+Version 1.2.1 · [What changed in each version](CHANGELOG.md)
 
 A German course for people who want to **speak**, not only understand. It has a roadmap of 50 chapters from A1 to C1 and a daily speaking training. Every explanation and translation is in English and Hungarian. Everything works offline except speaking your answers, which needs the internet. There is no account and no server.
 
@@ -137,7 +137,8 @@ They need Node; the two browser tests need Python with Playwright and Chrome.
 | `node tools/check.js all` | Each chapter matches its plan: story length, a translation for every word, 40 new words used in the story, the verbs with their case, returning words, grammar in the story, exercise counts, no sentence used twice, polite and gender marks |
 | `node tools/check_training.js` | The lists of the speaking training |
 | `node tools/coverage.js` | 50 complete chapters in both languages; every checklist item of A1 to C1 is covered |
-| `node tools/unit_test.js` | The answer checker |
+| `node tools/unit_test.js` | The answer checker, and that every page asks for the files of this version |
+| `node tools/stamp.js` | No check: writes the version into every page. Run it after changing `VERSION` or adding a chapter |
 | `node tools/speech_unit_test.js` | The parts of the speech code that need no browser |
 | `python3 tools/browser_test.py all` | Plays every tab of every chapter and the training to the end, in both languages, on a computer and a phone; each printed story page fits one A4 sheet |
 | `python3 tools/speech_test.py` | Speaking on eight simulated devices, on good and bad days |

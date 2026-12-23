@@ -36,6 +36,12 @@
    ========================================================================== */
 (function () {
 'use strict';
+// A page kept by the browser from before version 1.2 has no theme.js: fetch the page again, once
+if (!DE.theme) {
+  let tried = true; try { tried = sessionStorage.getItem('deB:fresh'); sessionStorage.setItem('deB:fresh', '1'); } catch (e) {}
+  if (!tried && window.fetch) { window.Workbook = window.Workbook || { chapter() {} }; fetch(location.href.split('#')[0], { cache: 'reload' }).then(() => location.reload(), () => location.reload()); return; }
+  DE.theme = { html: () => '' };
+}
 
 /* ---------- 1. Helpers ---------- */
 
@@ -1038,7 +1044,7 @@ addEventListener('error', e => { if (S && DE.ownError(e)) banner(t('Something we
 /** Shows "Next chapter" if chNN+1.js is in the chapters folder. */
 function findNext() {
   const id = 'ch' + pad(S.n + 1), s = document.createElement('script');
-  s.src = id + '.js';
+  s.src = id + '.js?v=' + DE.VERSION;
   s.onload = () => { if (known[id]) { const b = $('#next'); b.hidden = false; b.onclick = () => { location.href = id + '.html'; }; } };
   s.onerror = () => s.remove();
   document.head.appendChild(s);

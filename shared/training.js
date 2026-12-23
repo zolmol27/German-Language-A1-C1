@@ -22,6 +22,12 @@
    ========================================================================== */
 DE.training = (function () {
 'use strict';
+// A page kept by the browser from before version 1.2 has no theme.js: fetch the page again, once
+if (!DE.theme) {
+  let tried = true; try { tried = sessionStorage.getItem('deB:fresh'); sessionStorage.setItem('deB:fresh', '1'); } catch (e) {}
+  if (!tried && window.fetch) { window.Workbook = window.Workbook || { chapter() {} }; fetch(location.href.split('#')[0], { cache: 'reload' }).then(() => location.reload(), () => location.reload()); return; }
+  DE.theme = { html: () => '' };
+}
 const { $, $$, esc, store, mic, voice, answers } = DE;
 
 /* ---------- 1. Wording ---------- */
@@ -375,7 +381,7 @@ window.Workbook = { chapter(c) {
   chapterCards.push(...mine.map(([k, q, i]) => ({ id: `s:${c.id}:${k}${i}`, deck: 's', l: c.level, name: `${c.n}. ${c.title}`, s: [{ en: q.en, hu: q.hu, de: q.de, ok: q.ok || [] }] })));
 } };
 const begun = ROADMAP.filter(c => ['en', 'hu'].some(l => { const s = store.get('s:' + c.id + ':' + l); return s && s.d > 0; }));
-Promise.all(begun.map(c => new Promise(done => { const s = document.createElement('script'); s.src = 'chapters/' + c.id + '.js'; s.onload = s.onerror = () => { s.remove(); done(); }; document.head.appendChild(s); }))).then(() => { if (begun.length && !S && !topic) draw(); });
+Promise.all(begun.map(c => new Promise(done => { const s = document.createElement('script'); s.src = 'chapters/' + c.id + '.js?v=' + DE.VERSION; s.onload = s.onerror = () => { s.remove(); done(); }; document.head.appendChild(s); }))).then(() => { if (begun.length && !S && !topic) draw(); });
 
 fromHash(); draw();
 return { rate, pick, today, DAYS, cards: all, _test: { state: () => ({ S, D, T, view, topic, L }), gapOf, verbs } };
