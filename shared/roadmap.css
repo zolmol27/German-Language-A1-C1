@@ -78,7 +78,7 @@ a.btn.big{min-height:52px;font-size:19px;padding-inline:24px}
 /* Grammar by level: one card per level, each with its colour */
 .gl,.vw{padding-top:20px;padding-bottom:40px}
 .lv-a1{--lc:var(--a1)}.lv-a2{--lc:var(--a2)}.lv-b1{--lc:var(--b1)}.lv-b2{--lc:var(--b2)}.lv-c1{--lc:var(--c1)}
-.jump{display:flex;gap:8px;flex-wrap:wrap}.jump .pill{text-decoration:none;min-width:48px;height:34px;font-size:17px}
+.jump{display:flex;gap:8px;flex-wrap:wrap}.gl .jump{margin-top:12px}.jump .pill{text-decoration:none;min-width:48px;height:34px;font-size:17px}
 .lvCard{background:var(--sheet);border-radius:3px;padding:clamp(18px,3vw,34px);box-shadow:0 2px 0 var(--shadow);margin-top:22px;border-top:8px solid var(--lc)}
 .lvCard h3{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:24px;margin:0}
 .lvCard h3 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:auto}

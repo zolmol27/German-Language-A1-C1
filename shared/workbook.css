@@ -53,6 +53,7 @@ header{padding-top:18px}
 .crumb{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:4px}
 h1{font:400 clamp(30px,5vw,50px)/1.6 "Playwrite DE Grund","Segoe Script",cursive;margin:-6px 0 18px}
 .sub{font-size:18px;max-width:80ch}
+@media(max-width:600px){header .acts2{margin-bottom:10px}}
 .langs{display:inline-flex;background:var(--soft);border-radius:8px;padding:3px}
 .langs button{background:none;color:var(--ink);padding-inline:12px}
 .langs button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
