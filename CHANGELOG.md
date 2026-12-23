@@ -8,7 +8,7 @@ When you make a new version: add a section here, and change `VERSION` in `shared
 
 **New**
 - **Day and night switch** (sun and moon) in the header of every page. Without a choice the page follows your device, as before. Printed stories stay white at night too.
-- Chapters 23 to 26 (B1): Grandma on a skateboard in 1974, a party in the backyard, a cold with too many helpers, and the man at the repair café who built the umbrella.
+- **B1 is complete.** Chapters 23 to 30: Grandma on a skateboard in 1974, a party in the backyard, a cold with too many helpers, the man at the repair café who built the umbrella, a swimming lesson for grown-ups, a protest for a tree, a quiz night without phones, and a letter from 1975 (the B1 review).
 
 **Fixed**
 - Microphone test: the menu buttons touched the white sheet below them, and the test's own buttons stood too close to the text.

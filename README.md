@@ -14,7 +14,7 @@ Open `index.html` in this folder, or the website once GitHub Pages is switched o
 |---|---|---|---|
 | **A1**, beginner | 1 to 10 | Lili arrives with three words of German | planned |
 | **A2**, elementary | 11 to 20 | Lili and her neighbours in Frau Brandt’s house | planned |
-| **B1**, intermediate | 21 to 30 | Nora moves to Regenfurt, into a flat without a kitchen | 21 to 26 ready |
+| **B1**, intermediate | 21 to 30 | Nora moves to Regenfurt, into a flat without a kitchen | all 10 ready |
 | **B2**, upper intermediate | 31 to 40 | Nora's new job in an umbrella factory | all 10 ready |
 | **C1**, advanced | 41 to 50 | Decisions, negotiation, reading between the lines | all 10 ready |
 
