@@ -18,7 +18,7 @@
    ========================================================================== */
 window.DE = {
   /** Shown on the roadmap and written into every log. Bump it with CHANGELOG.md. */
-  VERSION: '1.0',
+  VERSION: '1.1',
 
   $: (sel, root = document) => root.querySelector(sel),
   $$: (sel, root = document) => [...root.querySelectorAll(sel)],

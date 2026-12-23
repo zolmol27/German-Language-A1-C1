@@ -4,6 +4,17 @@ The newest version is first. The version you are using is shown at the bottom of
 
 When you make a new version: add a section here, and change `VERSION` in `shared/core.js` and the version at the top of `README.md`.
 
+## Version 1.1 (23 December 2026)
+
+**B2 and C1 are complete.** Sixteen new chapters, so all of 31 to 50 is ready.
+
+- **B2, chapters 33 to 40:** an umbrella that changes colour in the rain, a meeting that never ends, ten thousand umbrellas for left-handers, a missing screw that becomes a missing sister, two bosses who don't speak to each other, a presentation in a power cut, a negotiation won by saying nothing, and the second job interview (the B2 review).
+- **C1, chapters 43 to 50:** an assistant that promises a cake, five sentences before six o'clock, a new system and an old card index, the salary talk, an honest conversation, a speech in front of two hundred people, an evening of failures, and *Der Schirm* (the C1 review).
+- Each chapter has 40 new words, eight verbs with a fixed preposition, connectors, a Talk question for work or an interview, three listening texts and three writing tasks.
+
+**Planned**
+- 28 chapters: 1 to 20 (A1 and A2) and 23 to 30 (B1). Each one has a button on the roadmap that writes the prompt to build it.
+
 ## Version 1.0 (23 December 2026)
 
 The first version. It is built like *Mon voyage en français*, with more speaking.

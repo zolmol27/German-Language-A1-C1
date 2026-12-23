@@ -1,6 +1,6 @@
 # Raus mit der Sprache! German A1–C1
 
-Version 1.0 · [What changed in each version](CHANGELOG.md)
+Version 1.1 · [What changed in each version](CHANGELOG.md)
 
 A German course for people who want to **speak**, not only understand. It has a roadmap of 50 chapters from A1 to C1 and a daily speaking training. Every explanation and translation is in English and Hungarian. Everything works offline except speaking your answers, which needs the internet. There is no account and no server.
 
@@ -15,8 +15,8 @@ Open `index.html` in this folder, or the website once GitHub Pages is switched o
 | **A1**, beginner | 1 to 10 | Lili arrives with three words of German | planned |
 | **A2**, elementary | 11 to 20 | Lili and her neighbours in Frau Brandt’s house | planned |
 | **B1**, intermediate | 21 to 30 | Nora moves to Regenfurt, into a flat without a kitchen | 21 and 22 ready |
-| **B2**, upper intermediate | 31 to 40 | Nora's new job in an umbrella factory | 31 and 32 ready |
-| **C1**, advanced | 41 to 50 | Decisions, negotiation, reading between the lines | 41 and 42 ready |
+| **B2**, upper intermediate | 31 to 40 | Nora's new job in an umbrella factory | all 10 ready |
+| **C1**, advanced | 41 to 50 | Decisions, negotiation, reading between the lines | all 10 ready |
 
 **Where to begin:** with some German already, start at chapter 21. B1 doesn't rely on words from the A chapters. B2 and C1 are about work: interviews, explaining a project or a process, meetings, decisions.
 
