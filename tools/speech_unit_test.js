@@ -41,19 +41,19 @@ const WIN = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/', DROID = 'M
 /* ---------- results to text ---------- */
 const list = (...texts) => { const o = { length: texts.length }; texts.forEach((x, i) => { o[i] = { length: 1, 0: { transcript: x } }; }); return o; };   // not iterable, like some browsers' lists
 [ // name, results, repeats, text
-  ['one result', list(' je suis là '), false, 'je suis là'],
-  ['pieces', list('je suis', ' là'), false, 'je suis là'],
-  ['a word said twice', list('non', ' non'), false, 'non non'],
-  ['growing results', list('je', 'je suis', 'Je suis, là'), true, 'Je suis, là'],
-  ['a shorter repeat', list('je suis là', 'je suis'), true, 'je suis là'],
-  ['new words after growing ones', list('je', 'je suis', 'là'), true, 'je suis là'],
-  ['part of a word is no repeat', list('il', 'ils sont'), true, 'il ils sont'],
+  ['one result', list(' ich bin da '), false, 'ich bin da'],
+  ['pieces', list('ich bin', ' da'), false, 'ich bin da'],
+  ['a word said twice', list('nein', ' nein'), false, 'nein nein'],
+  ['growing results', list('ich', 'ich bin', 'Ich bin, da'), true, 'Ich bin, da'],
+  ['a shorter repeat', list('ich bin da', 'ich bin'), true, 'ich bin da'],
+  ['new words after growing ones', list('ich', 'ich bin', 'da'), true, 'ich bin da'],
+  ['part of a word is no repeat', list('ein', 'eine Frau'), true, 'ein eine Frau'],
   ['nothing', list(), true, ''], ['empty results', list('', ' '), false, '']
 ].forEach(([name, results, repeats, text]) => test('transcript: ' + name, () => assert.strictEqual(transcript.read(results, repeats), text)));
 test('transcript: joining sessions', () => {
-  assert.strictEqual(transcript.join('je voudrais', 'un café', true), 'je voudrais un café');
-  assert.strictEqual(transcript.join('je voudrais', 'je voudrais un café', true), 'je voudrais un café');
-  assert.strictEqual(transcript.join('', 'un café', false), 'un café');
+  assert.strictEqual(transcript.join('ich möchte', 'einen Kaffee', true), 'ich möchte einen Kaffee');
+  assert.strictEqual(transcript.join('ich möchte', 'ich möchte einen Kaffee', true), 'ich möchte einen Kaffee');
+  assert.strictEqual(transcript.join('', 'einen Kaffee', false), 'einen Kaffee');
 });
 
 /* ---------- messages ---------- */

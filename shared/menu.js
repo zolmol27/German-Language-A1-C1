@@ -121,7 +121,7 @@ function waiting(){const d=Math.floor((Date.now()-new Date().getTimezoneOffset()
 /** One line: a level with its ten stations. While no chapter of it is ready, the plan is folded up. */
 const unfolded=new Set();
 function line({id,name,about,chapters:[a,b]}){const mine=R.filter(c=>c.level===id),ready=mine.some(c=>built[c.id]),list=`<ol class="stations">${mine.map(station).join('')}</ol>`;
-  return`<section class="lineCard lv-${id.toLowerCase()}" id="line-${id}"><h2><span class="pill">${id}</span>${t('Line {l}',{l:id})}</h2><p class="lead">${t('{name}: chapters {a} to {b}',{name:X(name),a,b})}. ${esc(X(about))}</p>${ready?list:`<details class="plan" data-plan="${id}" ${unfolded.has(id)?'open':''}><summary>${t('Planned: {n} chapters',{n:mine.length})}</summary>${list}</details>`}${cando(id)}</section>`}
+  return`<section class="lineCard lv-${id.toLowerCase()}" id="line-${id}"><h2><span class="pill">${id}</span>${t('Line {l}',{l:id})}</h2><p class="lead">${t('{name}: chapters {a} to {b}',{name:X(name),a,b})}. ${esc(X(about))}</p>${ready?list:`<details class="planned" data-plan="${id}" ${unfolded.has(id)?'open':''}><summary>${t('Planned: {n} chapters',{n:mine.length})}</summary>${list}</details>`}${cando(id)}</section>`}
 
 /* ---------- Version and problem log ---------- */
 function about(){const n=DE.log.all().length;

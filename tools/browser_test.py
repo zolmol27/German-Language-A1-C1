@@ -319,10 +319,10 @@ async def test_chapter(p, chrome, cid):
         pg.on('pageerror', lambda e: errs.append(str(e)))
         r.ok(await pg.locator('.lineCard').count() == 5 and await pg.locator('.st').count() == 50, 'roadmap: not five lines with 50 chapters')
         levels = {(int(os.path.basename(f)[2:4]) - 1) // 10 for f in glob.glob(os.path.join(ROOT, 'chapters', 'ch[0-9][0-9].js'))}
-        r.ok(await pg.locator('.plan:not([open])').count() == 5 - len(levels), 'roadmap: a level without chapters is not folded up')
+        r.ok(await pg.locator('.planned:not([open])').count() == 5 - len(levels), 'roadmap: a level without chapters is not folded up')
         if len(levels) < 5:   # its plan opens, and so does a planned chapter in it
-            await pg.click('.plan summary'); await pg.click('.plan[open] [data-st]'); await pg.wait_for_timeout(100)
-            r.ok(await pg.locator('.plan[open] .det:not([hidden]) .idea').count() == 1, 'roadmap: a planned chapter does not open')
+            await pg.click('.planned summary'); await pg.click('.planned[open] [data-st]'); await pg.wait_for_timeout(100)
+            r.ok(await pg.locator('.planned[open] .det:not([hidden]) .idea').count() == 1, 'roadmap: a planned chapter does not open')
         r.ok(await pg.evaluate("Prompts.chapter(47,{},{}).includes(LEVELS[4].exam)"), 'roadmap: the prompt for a C1 chapter does not name its exam')
         r.ok(await pg.evaluate("(p=>p.includes('start from zero')&&p.includes('Lili')&&!p.includes('about Nora'))(Prompts.chapter(3,{},{}))"), 'roadmap: the prompt for an A1 chapter is not written for beginners')
         r.ok(await pg.locator('a[href="training.html"]').count() == 1, 'roadmap: no link to the speaking training')

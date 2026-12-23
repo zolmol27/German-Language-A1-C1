@@ -60,10 +60,10 @@ a.btn.big{min-height:52px;font-size:19px;padding-inline:24px}
 /* what you can do after the level */
 .cando{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 .cando summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.plan summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
-.plan summary::before{content:'+';width:26px;height:26px;border:2px solid var(--lc);border-radius:50%;display:grid;place-items:center;line-height:1}
-.plan[open] summary::before{content:'–'}
-.plan[open] summary{margin-bottom:10px}
+.planned summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.planned summary::before{content:'+';width:26px;height:26px;border:2px solid var(--lc);border-radius:50%;display:grid;place-items:center;line-height:1}
+.planned[open] summary::before{content:'–'}
+.planned[open] summary{margin-bottom:10px}
 .cando ul{list-style:none;padding:0;margin:8px 0 0}
 .cando li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;padding:5px 0;border-top:1px solid var(--line)}
 .cando li span{width:20px;height:20px;border:2px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:14px;line-height:1}

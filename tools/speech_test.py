@@ -1,5 +1,5 @@
 """
-Speech test: presses Speak in chapter 1 with fake recognisers that behave like
+Speech test: presses Speak in chapter 21 with fake recognisers that behave like
 real browsers, on eight kinds of device, on good days and bad days. It tests
 shared/mic.js, recorder.js, speaking.js, speech_check.js, net.js and log.js.
 
@@ -54,7 +54,7 @@ class SR{constructor(){MADE++;this.born=SPOKE;this.busy=false;SR.last=this}
   if(how==='refuse')return this.at(500,()=>this.fail('not-allowed'));
   if(how==='flake')return this.at(20,()=>this.fail('not-allowed'));
   if(how==='flop')return this.at(10,()=>{this.fire('start');this.end()});
-  if(/-|^network$|^aborted$/.test(how)&&how!=='no-speech'){if(how==='language-not-supported'&&this.lang==='fr')return this.talk();return this.at(40,()=>this.fail(how))}
+  if(/-|^network$|^aborted$/.test(how)&&how!=='no-speech'){if(how==='language-not-supported'&&this.lang==='de')return this.talk();return this.at(40,()=>this.fail(how))}
   this.at(how==='slow'?1200:20,()=>{this.fire('start');this.fire('audiostart');
    if(how==='no-speech')return this.at(60,()=>this.fail('no-speech'));
    if(how==='empty')return this.fire('result',{results:LIST([LIST([{transcript:''}])])});
@@ -62,12 +62,12 @@ class SR{constructor(){MADE++;this.born=SPOKE;this.busy=false;SR.last=this}
    this.talk()})}
  talk(){if(this.continuous?is('noContinuous'):is('noOnce'))return;const words=(SAY.shift()||'').split(' ').filter(Boolean);let parts=[];
   words.forEach((w,i)=>this.at(30+i*15,()=>{this.fire('speechstart');parts=is('repeats')?[...parts,words.slice(0,i+1).join(' ')]:[words.slice(0,i+1).join(' ')];
-   this.fire('result',{results:LIST(parts.map(x=>LIST([{transcript:x}])))});if(i===words.length-1&&!this.continuous)this.at(60,()=>this.end())}))}
+   this.fire('result',{results:LIST(parts.map(x=>LIST([{transcript:x}])))});if(this.busy&&i===words.length-1&&!this.continuous)this.at(60,()=>this.end())}))}
  stop(){if(!this.busy)return;if(is('abortsOnStop')&&!this.said)return this.fail('aborted');this.end()}
  abort(){this.end(!is('noEnd'))}}
 window.SpeechRecognition=window.webkitSpeechRecognition=SR;
 window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
-Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,getVoices:()=>[{name:'A',lang:'fr-DE'}],
+Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,getVoices:()=>[{name:'A',lang:'de-DE'}],
  speak(u){SPOKE++;this.speaking=true;this.u=u;setTimeout(()=>{if(this.u===u){this.speaking=false;SPOKE++;u.onend&&u.onend()}},120)},cancel(){this.speaking=false;const u=this.u;this.u=null;if(u&&u.onerror)setTimeout(()=>u.onerror({error:'canceled'}),5)}}})})();'''
 SOUND = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required', '--no-proxy-server']   # a microphone that beeps
 FAST = 'Object.assign(DE.mic.LIMITS,{last:200,late:350,settle:100,calm:80,pause:60,soon:300,begin:900,unheard:250,renew:900});'
@@ -88,7 +88,7 @@ class P:
     def __init__(self, pg): self.pg, self.bad = pg, []
     async def js(self, code): return await self.pg.evaluate(code)
     async def wait(self, s): await self.pg.wait_for_timeout(int(s * 1000))
-    async def said(self, i): return await self.js(f"Workbook._test.state().S.translate[{i}].fr.replace(/[.!?,]/g,'').replace(/ +/g,' ').trim()")
+    async def said(self, i): return await self.js(f"Workbook._test.state().S.translate[{i}].de.replace(/[.!?,]/g,'').replace(/ +/g,' ').trim()")
     async def say(self, *texts): await self.js(f'window.SAY={json.dumps(texts)}')
     async def press(self, i=0): await self.pg.click(f'[data-mic="translate-{i}"]')
     async def msg(self, i=0): return await self.pg.inner_text(f'[data-row="translate-{i}"] .msg')
@@ -154,7 +154,7 @@ for device in DEVICES:
 @case('ipad: only the unusual mode gives words', 'ipad-safari', "QUIRKS=['noOnce','abortsOnStop'];")
 async def _(p):
     await p.speak(0, 6)                       # found within the first answer
-    p.check('"continuous":true' in await p.js("localStorage.getItem('frA:speech')||''"), 'the working mode is not remembered')
+    p.check('"continuous":true' in await p.js("localStorage.getItem('deB:speech')||''"), 'the working mode is not remembered')
     await p.pg.reload(); await p.js(FAST); await p.speak(1, 1)
 
 @case('ipad: silent answers do not spoil the mode that works', 'ipad-safari')
@@ -185,7 +185,7 @@ async def _(p):
 
 @case('a wrong answer waits for the button')
 async def _(p):
-    await p.say('je ne sais pas'); await p.press(); await p.wait(1.2)
+    await p.say('ich weiß es nicht'); await p.press(); await p.wait(1.2)
     p.check(await p.busy() and not await p.msg(), 'it ended by itself')
     await p.press(); await p.told('I heard')
 
@@ -223,13 +223,13 @@ async def _(p):
 @case('no microphone', plan=['audio-capture'] * 3)
 async def _(p): await p.press(); await p.told('No microphone was found')
 
-@case('a service that only knows "fr"', plan=['language-not-supported'] * 2)
+@case('a service that only knows "de"', plan=['language-not-supported'] * 2)
 async def _(p): await p.speak()
 
-@case('a service without French', plan=['language-not-supported', 'bad-lang', 'bad-lang', 'bad-lang'])
+@case('a service without German', plan=['language-not-supported', 'bad-lang', 'bad-lang', 'bad-lang'])
 async def _(p):
     await p.js("(()=>{const s=SpeechRecognition.prototype.start;SpeechRecognition.prototype.start=function(){PLAN=[];Object.defineProperty(this,'lang',{get:()=>'x',set(){},configurable:true});PLAN=['language-not-supported'];s.call(this)}})()")
-    await p.press(); await p.told('does not know French')
+    await p.press(); await p.told('does not know German')
 
 @case('a browser that keeps stopping at once', plan=['flop'] * 5)
 async def _(p): await p.press(); await p.told('stopped listening'); await p.speak()
@@ -263,10 +263,10 @@ async def _(p):
 
 @case('the log tells what happened, never what was said')
 async def _(p):
-    await p.speak(); await p.say('je ne sais pas'); await p.press(1); await p.wait(.4); await p.press(1); await p.wait(.4)
+    await p.speak(); await p.say('ich weiß es nicht'); await p.press(1); await p.wait(.4); await p.press(1); await p.wait(.4)
     log = await p.log()
     p.check('"result":"words"' in log and 'start 0.' in log and '"device":"Mac"' in log, 'something is missing: ' + log)
-    p.check((await p.said(0)) not in log and 'sais' not in log, 'the log contains what was said')
+    p.check((await p.said(0)) not in log and 'weiß' not in log, 'the log contains what was said')
 
 
 # ---------- recording and comparing ----------
@@ -317,11 +317,11 @@ async def _(p):
 # ---------- the microphone test on the roadmap ----------
 TEST = dict(page='index.html#speech', fast=FAST + 'Object.assign(DE.speechCheck.LIMITS,{record:900,words:900,quiet:150});')
 
-async def run_test(p, end, words='bonjour je m’appelle Léo'):
+async def run_test(p, end, words='guten Tag ich heiße Leo'):
     await p.pg.click('[data-sc=mic]'); await p.until("document.querySelector('#sc-3 .res').textContent&&!document.querySelector('[data-sc=mic]').disabled", 'the microphone step does not end', 6)
     await p.say(words); await p.pg.click('[data-sc=words]')
     await p.until(f"document.querySelector('.sc .end').textContent.includes({json.dumps(end)})", f'the result does not say "{end}": ' + await p.pg.inner_text('.sc'), 8)
-    log = await p.log(); p.check('"event":"speech-check"' in log, 'the result is not in the log'); p.check('appelle' not in log, 'the log contains what was said')
+    log = await p.log(); p.check('"event":"speech-check"' in log, 'the result is not in the log'); p.check('heiße' not in log, 'the log contains what was said')
 
 @case('microphone test: everything works', 'ipad-safari', **TEST)
 async def _(p): await run_test(p, 'Everything works'); p.check(await p.pg.locator('.chkStep.good').count() >= 3, 'the steps are not ticked')
@@ -374,7 +374,7 @@ async def _(p):
 
 async def main():
     from playwright.async_api import async_playwright
-    words = [a for i, a in enumerate(sys.argv[1:]) if a != '--chrome' and sys.argv[i] != '--chrome']
+    words = [a for i, a in enumerate(sys.argv[1:]) if a not in ('--chrome', '--log') and sys.argv[i] != '--chrome']
     tests = [x for x in TESTS if all(w.lower() in x[0].lower() for w in words)]
     fails, gate = 0, asyncio.Semaphore(6)
     async with async_playwright() as pw:
